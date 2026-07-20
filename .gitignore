@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+.next/
+.vinext/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local runtime values and secrets
+.env*
+!.env.example
+
+# Local tooling
+.codex/
+.DS_Store
+Thumbs.db
+*.log

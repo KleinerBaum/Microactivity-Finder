@@ -1,0 +1,1619 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-07-20T00:00:00.000Z",
+  "source": {
+    "repository": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+    "commit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+    "dataSeed": {
+      "path": "src/mikroabenteuer/data_seed.py",
+      "blobSha": "b4fbffa8f9965fce6e3e662764ebf714ef64280f"
+    },
+    "deferredLibrary": {
+      "path": "data/activity_library.json",
+      "blobSha": "5086287d504ed336b788e257f8f81f5dd4ffb242"
+    }
+  },
+  "summary": {
+    "sourceRecords": 39,
+    "migratedRecords": 39,
+    "approved": 6,
+    "pending": 29,
+    "rejected": 4,
+    "deferredLibraryRecords": 6
+  },
+  "decisions": [
+    "Source Python was parsed as literals and never imported or executed.",
+    "The catalogue is geography-neutralized to safe outdoor locations; requiresCar=false is an explicit editorial adaptation, not a source fact.",
+    "Decimal source ages are converted with ceil(age_min*12) and floor(age_max*12); 2.2 becomes 27 months and 2.3 becomes 28 months.",
+    "Only six low-complexity records with completed canonical variants and structured safety are technically approved.",
+    "Runtime recommendation is restricted to editorialStatus=approved."
+  ],
+  "globalLossesAndAmbiguities": [
+    "Source accessibility is empty for all records; only stroller suitability is directly sourced.",
+    "Source has no prep minutes, caregiver effort, cost, structured supervision or stop conditions.",
+    "Area, route distance, best time, start point and season tags have no canonical target field.",
+    "The source packing vocabulary is broader than canonical MaterialId and remains an audit concern.",
+    "Generic source variations do not provide all four required canonical variants.",
+    "Carla-specific and gendered copy required neutralization."
+  ],
+  "records": [
+    {
+      "sourceOrdinal": 1,
+      "sourceId": "blasen-parade",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "chemicals",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 3,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "sourceId": "enten-zaehlerei",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "water",
+          "falls_slips"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "sourceId": "blaetter-safari",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "choking",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "sourceId": "farben-fotojagd",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "sourceId": "geraeusche-bingo",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "sensory_overload"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "sourceId": "mini-picknick",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 5,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 60
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "choking",
+          "weather_exposure"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "sourceId": "pfuetzen-labor",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips",
+          "hygiene_biohazard"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 3,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "sourceId": "schatten-jagd",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "sourceId": "wolkenkino",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "animals"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "sourceId": "spielplatz-tour",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "falls_slips",
+          "hygiene_biohazard",
+          "sensory_overload"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 3,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "sourceId": "steine-mandala",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "choking"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "sourceId": "balancierpfad",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "sourceId": "foto-geschichte",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 1,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "sourceId": "duft-memo",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 5,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 60
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "allergens",
+          "hygiene_biohazard"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 1
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "sourceId": "bank-hopping",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "traffic",
+          "weather_exposure"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "sourceId": "formen-schnitzeljagd",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "sourceId": "mini-botaniker",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "allergens"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 1
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "sourceId": "wind-orchester",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "tools"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "sourceId": "spuren-suche",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "animals",
+          "falls_slips",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "sourceId": "muell-helden",
+      "editorialStatus": "rejected",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "rejectionReason": "Handling unknown litter presents sharp-object and biohazard risks that are not justified for the 2–6 MVP.",
+      "safetyAudit": {
+        "sourceLevel": "erhöht",
+        "targetLevel": "elevated",
+        "hazards": [
+          "sharp_objects",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 1
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "sourceId": "abend-daemmerungsrunde",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "erhöht",
+        "targetLevel": "elevated",
+        "hazards": [
+          "traffic"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "sourceId": "wetter-detektiv",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 1,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "sourceId": "kreide-wegekunst",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "traffic",
+          "chemicals"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "sourceId": "mini-schatzkarte",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "traffic",
+          "falls_slips"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 25,
+      "sourceId": "stoecke-trommeln",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "tools"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 1
+      }
+    },
+    {
+      "sourceOrdinal": 26,
+      "sourceId": "mini-bootrennen",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "water",
+          "falls_slips",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 27,
+      "sourceId": "mini-geschenke-fuer-baeume",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "choking",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 28,
+      "sourceId": "morgentau-expedition",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 29,
+      "sourceId": "regen-orchester",
+      "editorialStatus": "rejected",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "rejectionReason": "The source concept places families under trees in rain while listing thunderstorms as a risk; it requires a full weather-safety redesign.",
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 3,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 30,
+      "sourceId": "drachen-impro",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 31,
+      "sourceId": "schatten-theater",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "weather_exposure",
+          "traffic"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 32,
+      "sourceId": "baumstamm-parcours",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "falls_slips",
+          "sharp_objects"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 33,
+      "sourceId": "kaefer-detektive",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.3,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 28,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "mittel",
+        "targetLevel": "medium",
+        "hazards": [
+          "animals",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 34,
+      "sourceId": "sonnenblumen-zaehlung",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 5,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 60
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "low",
+        "hazards": [
+          "allergens"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 1,
+        "stopConditionCount": 1
+      }
+    },
+    {
+      "sourceOrdinal": 35,
+      "sourceId": "frost-spaziergang",
+      "editorialStatus": "rejected",
+      "ageConversion": {
+        "sourceMinYears": 2.2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 27,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "rejectionReason": "Ice and cold-exposure risks require conditions and accessibility evidence unavailable in the source record.",
+      "safetyAudit": {
+        "sourceLevel": "erhöht",
+        "targetLevel": "elevated",
+        "hazards": [
+          "weather_exposure",
+          "falls_slips"
+        ],
+        "supervision": "within_reach",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 36,
+      "sourceId": "mini-kompass-abenteuer",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "traffic",
+          "falls_slips"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    },
+    {
+      "sourceOrdinal": 37,
+      "sourceId": "natur-farblabor",
+      "editorialStatus": "pending",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [
+        "Independent human editorial approval remains outstanding.",
+        "At least one inferred canonical field still requires record-specific verification."
+      ],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "choking",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 38,
+      "sourceId": "hunde-beobachtungsrunde",
+      "editorialStatus": "rejected",
+      "ageConversion": {
+        "sourceMinYears": 2.5,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 30,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "rejectionReason": "Animal-bite risk and impulse-control demands require specialist editorial review before use for ages 2–6.",
+      "safetyAudit": {
+        "sourceLevel": "erhöht",
+        "targetLevel": "elevated",
+        "hazards": [
+          "animals",
+          "hygiene_biohazard"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 2
+      }
+    },
+    {
+      "sourceOrdinal": 39,
+      "sourceId": "park-geschichten-bank",
+      "editorialStatus": "approved",
+      "ageConversion": {
+        "sourceMinYears": 2,
+        "sourceMaxYears": 6,
+        "targetMinMonths": 24,
+        "targetMaxMonths": 72
+      },
+      "inferredFields": [
+        "prepMinutes",
+        "setting",
+        "caregiverEffort",
+        "estimatedCostEur",
+        "requiresCar",
+        "developmentGoals",
+        "materialsRequired",
+        "accessibility.lowSensory",
+        "accessibility.stepFree",
+        "safety.supervision",
+        "safety.hazards",
+        "safety.stopConditions",
+        "variants"
+      ],
+      "unresolvedIssues": [],
+      "safetyAudit": {
+        "sourceLevel": "niedrig",
+        "targetLevel": "medium",
+        "hazards": [
+          "traffic",
+          "sensory_overload"
+        ],
+        "supervision": "continuous_active",
+        "mitigationCount": 2,
+        "stopConditionCount": 3
+      }
+    }
+  ],
+  "deferredLibrary": {
+    "count": 6,
+    "ids": [
+      "indoor-shadow-theater",
+      "park-nature-bingo",
+      "kitchen-senses-lab",
+      "mini-bike-loop",
+      "rainy-window-art",
+      "market-math-hunt"
+    ],
+    "decision": "Excluded from activities.de.json and all runtime recommendation imports."
+  }
+}

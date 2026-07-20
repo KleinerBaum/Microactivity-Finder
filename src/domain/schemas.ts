@@ -1,0 +1,313 @@
+import { z } from "zod";
+
+import {
+  AGE_BANDS,
+  AVAILABLE_MINUTES,
+  CONSTRAINT_IDS,
+  DEVELOPMENT_GOALS,
+  EDITORIAL_STATUSES,
+  ENERGY_LEVELS,
+  HARD_GATE_CODES,
+  HAZARD_FLAGS,
+  MATERIAL_IDS,
+  REASON_CODES,
+  SAFETY_LEVELS,
+  SCHEMA_VERSION,
+  SETTINGS,
+  SUPERVISION_LEVELS,
+  THEME_IDS,
+  VARIANT_IDS,
+  WEATHER_FITS
+} from "./constants";
+
+const nonEmptyText = (max: number) => z.string().trim().min(1).max(max);
+const uniqueArray = <T extends z.ZodTypeAny>(item: T, max: number) =>
+  z
+    .array(item)
+    .max(max)
+    .refine((values) => new Set(values).size === values.length, {
+      message: "Values must be unique"
+    });
+
+export const AgeBandSchema = z.enum(AGE_BANDS);
+export const AvailableMinutesSchema = z.union(
+  AVAILABLE_MINUTES.map((value) => z.literal(value)) as [
+    z.ZodLiteral<10>,
+    z.ZodLiteral<20>,
+    z.ZodLiteral<30>,
+    z.ZodLiteral<45>,
+    z.ZodLiteral<60>,
+    z.ZodLiteral<90>
+  ]
+);
+export const SettingSchema = z.enum(SETTINGS);
+export const EnergyLevelSchema = z.enum(ENERGY_LEVELS);
+export const SafetyLevelSchema = z.enum(SAFETY_LEVELS);
+export const SupervisionLevelSchema = z.enum(SUPERVISION_LEVELS);
+export const DevelopmentGoalSchema = z.enum(DEVELOPMENT_GOALS);
+export const ThemeIdSchema = z.enum(THEME_IDS);
+export const MaterialIdSchema = z.enum(MATERIAL_IDS);
+export const WeatherFitSchema = z.enum(WEATHER_FITS);
+export const HazardFlagSchema = z.enum(HAZARD_FLAGS);
+export const ConstraintIdSchema = z.enum(CONSTRAINT_IDS);
+export const VariantIdSchema = z.enum(VARIANT_IDS);
+export const EditorialStatusSchema = z.enum(EDITORIAL_STATUSES);
+export const ReasonCodeSchema = z.enum(REASON_CODES);
+export const HardGateCodeSchema = z.enum(HARD_GATE_CODES);
+
+export const AccessibilityProfileSchema = z
+  .object({
+    strollerSuitable: z.boolean(),
+    lowSensory: z.boolean(),
+    stepFree: z.boolean()
+  })
+  .strict();
+
+export const ActivityStepSchema = z
+  .object({
+    id: nonEmptyText(80),
+    text: nonEmptyText(600)
+  })
+  .strict();
+
+export const ParentPromptSchema = z
+  .object({
+    kind: z.enum(["say", "do"]),
+    text: nonEmptyText(400)
+  })
+  .strict();
+
+export const ActivityVariantSchema = z
+  .object({
+    title: nonEmptyText(120),
+    summary: nonEmptyText(400),
+    steps: z.array(nonEmptyText(400)).min(1).max(8)
+  })
+  .strict();
+
+export const ActivityVariantsSchema = z
+  .object({
+    quieter: ActivityVariantSchema,
+    moreActive: ActivityVariantSchema,
+    indoor: ActivityVariantSchema,
+    noMaterials: ActivityVariantSchema
+  })
+  .strict();
+
+export const ActivitySafetySchema = z
+  .object({
+    level: SafetyLevelSchema,
+    supervision: SupervisionLevelSchema,
+    hazards: uniqueArray(HazardFlagSchema, HAZARD_FLAGS.length).min(1),
+    mitigations: z.array(nonEmptyText(500)).min(1).max(12),
+    stopConditions: z.array(nonEmptyText(500)).min(1).max(12)
+  })
+  .strict();
+
+export const ProvenanceSchema = z
+  .object({
+    kind: z.literal("curated"),
+    sourceRepo: z.literal("KleinerBaum/Miris-Mikroabenteuer-Guide-2026"),
+    sourceCommit: z.literal("c56c8deb4ff152e606f62923403c6cd38082f6ab"),
+    sourceId: nonEmptyText(120),
+    editorialStatus: EditorialStatusSchema,
+    reviewedAt: z.iso.datetime().optional()
+  })
+  .strict();
+
+export const ActivitySchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    locale: z.literal("de-DE"),
+    title: nonEmptyText(160),
+    teaser: nonEmptyText(500),
+    ageMinMonths: z.number().int().min(24).max(72),
+    ageMaxMonths: z.number().int().min(24).max(72),
+    durationMinutes: z.number().int().min(10).max(180),
+    prepMinutes: z.number().int().min(0).max(120),
+    setting: SettingSchema,
+    childEnergy: EnergyLevelSchema,
+    caregiverEffort: EnergyLevelSchema,
+    estimatedCostEur: z.number().min(0).max(250),
+    requiresCar: z.boolean(),
+    themes: uniqueArray(ThemeIdSchema, THEME_IDS.length).min(1),
+    developmentGoals: uniqueArray(
+      DevelopmentGoalSchema,
+      DEVELOPMENT_GOALS.length
+    ).min(1),
+    materialsRequired: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length),
+    weatherFit: uniqueArray(WeatherFitSchema, WEATHER_FITS.length).min(1),
+    accessibility: AccessibilityProfileSchema,
+    steps: z
+      .array(ActivityStepSchema)
+      .min(1)
+      .max(12)
+      .refine((steps) => new Set(steps.map((step) => step.id)).size === steps.length, {
+        message: "Activity step IDs must be unique"
+      }),
+    parentPrompts: z.array(ParentPromptSchema).min(1).max(10),
+    variants: ActivityVariantsSchema,
+    safety: ActivitySafetySchema,
+    provenance: ProvenanceSchema
+  })
+  .strict()
+  .refine((activity) => activity.ageMinMonths <= activity.ageMaxMonths, {
+    message: "ageMinMonths must not exceed ageMaxMonths",
+    path: ["ageMaxMonths"]
+  });
+
+export const ActivitiesSchema = z
+  .array(ActivitySchema)
+  .length(39)
+  .refine(
+    (activities) => new Set(activities.map((activity) => activity.id)).size === 39,
+    { message: "Activity IDs must be unique" }
+  );
+
+export const WeatherSnapshotSchema = z
+  .object({
+    fits: uniqueArray(WeatherFitSchema, WEATHER_FITS.length).min(1)
+  })
+  .strict();
+
+export const RecommendationContextSchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    ageBand: AgeBandSchema,
+    availableMinutes: AvailableMinutesSchema,
+    setting: SettingSchema,
+    childEnergy: EnergyLevelSchema,
+    caregiverEnergy: EnergyLevelSchema,
+    maxBudgetEur: z.number().min(0).max(250).optional(),
+    themes: uniqueArray(ThemeIdSchema, 8).optional(),
+    developmentGoals: uniqueArray(DevelopmentGoalSchema, 2).optional(),
+    constraints: uniqueArray(ConstraintIdSchema, CONSTRAINT_IDS.length).optional(),
+    availableMaterials: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length).optional(),
+    excludedMaterials: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length).optional(),
+    excludedHazards: uniqueArray(HazardFlagSchema, HAZARD_FLAGS.length).optional(),
+    weather: WeatherSnapshotSchema.optional(),
+    recentActivityIds: uniqueArray(nonEmptyText(120), 20).optional(),
+    seed: nonEmptyText(200)
+  })
+  .strict();
+
+export const RecommendationMatchSchema = z
+  .object({
+    activityId: nonEmptyText(120),
+    score: z.number().finite(),
+    reasonCodes: uniqueArray(ReasonCodeSchema, REASON_CODES.length).min(1)
+  })
+  .strict();
+
+export const SuggestedAdjustmentSchema = z.discriminatedUnion("field", [
+  z
+    .object({
+      field: z.literal("availableMinutes"),
+      value: AvailableMinutesSchema,
+      reasonCode: z.literal("increase_available_time")
+    })
+    .strict(),
+  z
+    .object({
+      field: z.literal("setting"),
+      value: z.literal("either"),
+      reasonCode: z.literal("allow_either_setting")
+    })
+    .strict()
+]);
+
+const rejectedByHardGateSchema = z.record(
+  z.string(),
+  uniqueArray(HardGateCodeSchema, HARD_GATE_CODES.length).min(1)
+);
+
+export const RecommendationMatchesSchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    status: z.literal("matches"),
+    seed: nonEmptyText(200),
+    primary: RecommendationMatchSchema,
+    alternatives: z.array(RecommendationMatchSchema).max(2),
+    rejectedByHardGate: rejectedByHardGateSchema
+  })
+  .strict();
+
+export const NoSafeMatchSchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    status: z.literal("NO_SAFE_MATCH"),
+    seed: nonEmptyText(200),
+    rejectedByHardGate: rejectedByHardGateSchema,
+    suggestedAdjustment: SuggestedAdjustmentSchema.optional()
+  })
+  .strict();
+
+export const RecommendationOutcomeSchema = z.discriminatedUnion("status", [
+  RecommendationMatchesSchema,
+  NoSafeMatchSchema
+]);
+
+export const AIAdaptationRequestSchema = z
+  .object({
+    activityId: nonEmptyText(120),
+    requestedVariant: VariantIdSchema.optional(),
+    ageBand: AgeBandSchema,
+    availableMinutes: AvailableMinutesSchema,
+    childEnergy: EnergyLevelSchema,
+    caregiverEnergy: EnergyLevelSchema,
+    setting: SettingSchema,
+    constraints: uniqueArray(ConstraintIdSchema, CONSTRAINT_IDS.length),
+    availableMaterials: uniqueArray(
+      MaterialIdSchema,
+      MATERIAL_IDS.length
+    ).nullable(),
+    excludedMaterials: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length),
+    excludedHazards: uniqueArray(HazardFlagSchema, HAZARD_FLAGS.length),
+    maxBudgetEur: z.number().min(0).max(250).nullable()
+  })
+  .strict();
+
+export const AdaptedPlanSchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    activityId: nonEmptyText(120),
+    title: nonEmptyText(160),
+    summary: nonEmptyText(600),
+    steps: z.array(ActivityStepSchema).min(1).max(12),
+    parentPrompts: z.array(ParentPromptSchema).min(1).max(10),
+    variants: ActivityVariantsSchema,
+    safety: ActivitySafetySchema,
+    generatedBy: z.enum(["curated", "ai_adapted"]),
+    model: nonEmptyText(120).optional()
+  })
+  .strict();
+
+export const activitySchema = ActivitySchema;
+export const recommendationContextSchema = RecommendationContextSchema;
+export const recommendationOutcomeSchema = RecommendationOutcomeSchema;
+
+export type AgeBand = z.infer<typeof AgeBandSchema>;
+export type AvailableMinutes = z.infer<typeof AvailableMinutesSchema>;
+export type Setting = z.infer<typeof SettingSchema>;
+export type EnergyLevel = z.infer<typeof EnergyLevelSchema>;
+export type DevelopmentGoalId = z.infer<typeof DevelopmentGoalSchema>;
+export type ThemeId = z.infer<typeof ThemeIdSchema>;
+export type MaterialId = z.infer<typeof MaterialIdSchema>;
+export type WeatherFit = z.infer<typeof WeatherFitSchema>;
+export type HazardFlag = z.infer<typeof HazardFlagSchema>;
+export type ConstraintId = z.infer<typeof ConstraintIdSchema>;
+export type VariantId = z.infer<typeof VariantIdSchema>;
+export type ReasonCode = z.infer<typeof ReasonCodeSchema>;
+export type HardGateCode = z.infer<typeof HardGateCodeSchema>;
+export type ActivityStep = z.infer<typeof ActivityStepSchema>;
+export type ParentPrompt = z.infer<typeof ParentPromptSchema>;
+export type ActivityVariant = z.infer<typeof ActivityVariantSchema>;
+export type ActivitySafety = z.infer<typeof ActivitySafetySchema>;
+export type Activity = z.infer<typeof ActivitySchema>;
+export type RecommendationContext = z.infer<typeof RecommendationContextSchema>;
+export type RecommendationMatch = z.infer<typeof RecommendationMatchSchema>;
+export type RecommendationOutcome = z.infer<typeof RecommendationOutcomeSchema>;
+export type SuggestedAdjustment = z.infer<typeof SuggestedAdjustmentSchema>;
+export type AIAdaptationRequest = z.infer<typeof AIAdaptationRequestSchema>;
+export type AdaptedPlan = z.infer<typeof AdaptedPlanSchema>;

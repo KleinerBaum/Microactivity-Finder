@@ -1,0 +1,4674 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "blasen-parade",
+    "locale": "de-DE",
+    "title": "Seifenblasen‑Parade",
+    "teaser": "Seifenblasen jagen, pusten, lachen – ein Mini‑Festival auf der Wiese.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "fine_motor"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "windy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Warm‑up: 3 kleine Blasen pusten und gemeinsam schauen."
+      },
+      {
+        "id": "step-2",
+        "text": "Mission: dein Kind fängt Blasen (mit Händen oder Finger‑Tippen)."
+      },
+      {
+        "id": "step-3",
+        "text": "Parade: 5 Minuten gemütlich gehen, Blasen ziehen vor euch her."
+      },
+      {
+        "id": "step-4",
+        "text": "Bonus: Riesenblasen oder zwei auf einmal (wenn möglich)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: 1 letzte Blase + High‑Five, bevor Müdigkeit kommt."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind frustriert ist: „Die Blase war schüchtern – wir probieren’s zusammen.“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Seifenblasen‑Parade auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "chemicals",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Auf Gras bleiben",
+        "Wasser/Feuchttuch zum Spülen",
+        "Keine Seifenpfützen auf Asphalt"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "blasen-parade",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "enten-zaehlerei",
+    "locale": "de-DE",
+    "title": "Enten‑Zählerei am Wasser",
+    "teaser": "Beobachten, zählen, staunen – ein ruhiges Wasser‑Abenteuer mit klaren Sicherheitsregeln.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 50,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "1 Minute leise stehen: Wasser schauen, Enten hören."
+      },
+      {
+        "id": "step-2",
+        "text": "Enten zählen (eins, zwei, viele – reicht)."
+      },
+      {
+        "id": "step-3",
+        "text": "Entenbewegung nachmachen: Watscheln, Flügel strecken."
+      },
+      {
+        "id": "step-4",
+        "text": "Kreise im Wasser beobachten: Was macht Wellen?"
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Enten winken + Hände reinigen (falls Kontakt zu Geländern)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Sag nicht „Gefahr“, sag: „Wir bleiben hier zusammen.“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Enten‑Zählerei am Wasser auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "water",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "1‑Armlängen‑Regel + dein Kind innen, du außen",
+        "Rutschige Kanten meiden"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie sofort, sobald Aufsicht in Griffweite nicht durchgehend möglich ist.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "enten-zaehlerei",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "blaetter-safari",
+    "locale": "de-DE",
+    "title": "Blätter‑Safari",
+    "teaser": "5 Blätter finden, vergleichen, sortieren – Natur als Schatzkiste.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 60,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mission erklären: Heute finden wir 5 verschiedene Blätter."
+      },
+      {
+        "id": "step-2",
+        "text": "Finde groß/klein, rund/spitz, gezackt/glatt."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Ausstellung auf einer Bank: sortieren, vergleichen."
+      },
+      {
+        "id": "step-4",
+        "text": "Bonus: Blätter werfen (nur kurz) oder Blatt‑Boote (ohne Wasser)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Alles zurückgeben oder 1–2 Blätter zum Basteln mitnehmen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind alles umsortiert: „Neue Version!“ – nicht korrigieren."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Blätter‑Safari auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "choking",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Feuchttücher",
+        "Große Funde bevorzugen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie, wenn Gegenstände in den Mund genommen werden."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "blaetter-safari",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "farben-fotojagd",
+    "locale": "de-DE",
+    "title": "Farben‑Fotojagd",
+    "teaser": "4 Farben – je 3 Funde: Der Park wird zum Memory‑Spiel.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "4 Farben auswählen (z. B. rot, gelb, blau, grün)."
+      },
+      {
+        "id": "step-2",
+        "text": "Je Farbe 3 Dinge finden und zeigen."
+      },
+      {
+        "id": "step-3",
+        "text": "Optional: 1 Foto pro Farbe (kurz, nicht dauernd)."
+      },
+      {
+        "id": "step-4",
+        "text": "Bonus: „hell/dunkel“ Varianten finden."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: dein Kind wählt „Farbe des Tages“."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind keine Lust hat: nur 1 Farbe („Heute ist alles grün“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Farben‑Fotojagd auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Stehenbleiben‑Regel",
+        "Handy kurz halten"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "farben-fotojagd",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "geraeusche-bingo",
+    "locale": "de-DE",
+    "title": "Geräusche‑Bingo",
+    "teaser": "Hören, benennen, nachmachen – die Welt ist voller Geräusche.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "rainy",
+      "windy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "10–20 Sekunden still sein: Was hörst du?"
+      },
+      {
+        "id": "step-2",
+        "text": "3 Geräusche sammeln: Vogel, Wind, Schritte, Fahrrad, Wasser …"
+      },
+      {
+        "id": "step-3",
+        "text": "Jedes Geräusch bekommt eine Bewegung (klatschen, stampfen, tippen)."
+      },
+      {
+        "id": "step-4",
+        "text": "Mini‑Bingo: 5 Geräusche = Bingo."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: 3 tiefe Atemzüge als Spiel („Wolke wegpusten“)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind unruhig wird: Geräusche‑Bingo im Gehen machen."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Geräusche‑Bingo auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "sensory_overload"
+      ],
+      "mitigations": [
+        "Ruhige Spots wählen",
+        "Kurze Slots"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Geht an einen ruhigeren Ort, sobald Geräusche oder Begegnungen Stress auslösen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "geraeusche-bingo",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-picknick",
+    "locale": "de-DE",
+    "title": "Mini‑Picknick mit Decken‑Insel",
+    "teaser": "Eine Decke wird zur Insel: Pause, Snack, kurze Rituale – draußen ohne Stress.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 60,
+    "durationMinutes": 60,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "mindfulness",
+      "social"
+    ],
+    "developmentGoals": [
+      "social_emotional"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Decke ausbreiten: „Das ist unsere Insel.“"
+      },
+      {
+        "id": "step-2",
+        "text": "Snack‑Slot: dein Kind darf 1 Sache auswählen und „servieren“."
+      },
+      {
+        "id": "step-3",
+        "text": "2 kurze Inselrunden (laufen) – dann wieder Pause."
+      },
+      {
+        "id": "step-4",
+        "text": "Mini‑Spiel: 3 Dinge zeigen (Baum, Wolke, Vogel)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Müll‑Check + Hände sauber."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht sitzt: Aufgabe geben („Du bist Kellnerin“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Picknick mit Decken‑Insel auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "choking",
+        "weather_exposure"
+      ],
+      "mitigations": [
+        "Nur altersgerechte Snacks",
+        "Schatten + Wasser + kurze Slots"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie, wenn Gegenstände in den Mund genommen werden."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-picknick",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "pfuetzen-labor",
+    "locale": "de-DE",
+    "title": "Pfützen‑Labor: Spritz‑Physik für Anfänger",
+    "teaser": "Regen wird zum Experiment: Spritzweite, Geräusch, Pfützen‑Boote (kurz & warm!).",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "high",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "learning",
+      "rain"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "rainy",
+      "cloudy",
+      "cold"
+    ],
+    "accessibility": {
+      "strollerSuitable": false,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Outfit‑Check: Stiefel + Regenhose."
+      },
+      {
+        "id": "step-2",
+        "text": "Pfütze klein → mittel → groß (skalieren)."
+      },
+      {
+        "id": "step-3",
+        "text": "Experiment: kleines Platschen → (optional) Sprung."
+      },
+      {
+        "id": "step-4",
+        "text": "Blattboot auf Pfütze (nur beobachten)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Stiefel‑Tanz auf trockenem Stück + warm werden."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn Kleidung nervt: 2‑Minuten‑Version – einmal gucken, einmal platschen, fertig."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Pfützen‑Labor: Spritz‑Physik für Anfänger auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Griffiger Untergrund, kein Rennen",
+        "Kurze Dauer + warm anziehen",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "pfuetzen-labor",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "schatten-jagd",
+    "locale": "de-DE",
+    "title": "Schatten‑Jagd: Fang deinen Schatten!",
+    "teaser": "Schatten treten, rennen, posen – die billigste Magie der Welt.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "high",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "social_emotional",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Warm‑up: dein Kind tritt auf deinen Schatten – du reagierst übertrieben."
+      },
+      {
+        "id": "step-2",
+        "text": "Mission: 3 große Schatten finden, 3 kleine Schatten finden."
+      },
+      {
+        "id": "step-3",
+        "text": "Posen‑Runde: groß/klein, ein Bein, Arme hoch."
+      },
+      {
+        "id": "step-4",
+        "text": "Mini‑Rennen bis zur nächsten Bank (klarer Endpunkt)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Schatten winken lassen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind Regeln nicht mag: mach’s zum Rollenspiel („Schatten ist ein Tier“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Schatten‑Jagd: Fang deinen Schatten auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Kurze Rennstrecken, klare Endpunkte",
+        "Schattenpausen + Wasser"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "schatten-jagd",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wolkenkino",
+    "locale": "de-DE",
+    "title": "Wolkenkino & Geschichten erfinden",
+    "teaser": "Langsames Schauen: Wolken werden zu Tieren, Schiffen, Geschichten.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "windy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Spot wählen (Decke optional)."
+      },
+      {
+        "id": "step-2",
+        "text": "Eine Wolke auswählen: „Was ist das?“"
+      },
+      {
+        "id": "step-3",
+        "text": "Ping‑Pong‑Geschichte: dein Kind 1 Satz, du 1 Satz."
+      },
+      {
+        "id": "step-4",
+        "text": "3 tiefe Atemzüge: „Wir pusten eine Wolke weg“."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: dein Kind wählt die Lieblingswolke."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nur Quatsch macht: mitgehen – Fantasie ist das Ziel."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Wolkenkino & Geschichten erfinden auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "weather_exposure",
+        "animals"
+      ],
+      "mitigations": [
+        "Schattenpausen",
+        "Kurze Dauer"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Vergrößert sofort den Abstand, wenn ein Tier Unruhe oder Abwehr zeigt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "wolkenkino",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "spielplatz-tour",
+    "locale": "de-DE",
+    "title": "Spielplatz‑Tour mit 3 Missionen",
+    "teaser": "3 Missionen statt Endlos‑Chaos: Balance, Wiederholung, Schatz.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 70,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "high",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "social",
+      "playground"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "social_emotional"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mission 1: Balance – 5 Schritte über etwas Balancierbares."
+      },
+      {
+        "id": "step-2",
+        "text": "Mission 2: Wiederholung – 3× rutschen oder 3× schaukeln."
+      },
+      {
+        "id": "step-3",
+        "text": "Mission 3: Schatz – dein Kind findet einen „Schatz“ vom Boden und zeigt ihn."
+      },
+      {
+        "id": "step-4",
+        "text": "Trinkpause."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschlussfrage: „Was war am besten?“"
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Bei ‚ich will nicht weg‘: Countdown + Abschiedsritual („Spielplatz winken“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Spielplatz‑Tour mit 3 Missionen auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "falls_slips",
+        "hygiene_biohazard",
+        "sensory_overload"
+      ],
+      "mitigations": [
+        "Tempo reduzieren, klare Sätze",
+        "Wasser/Feuchttuch",
+        "Praktisch moderieren („du zuerst, dann …“)"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen.",
+        "Geht an einen ruhigeren Ort, sobald Geräusche oder Begegnungen Stress auslösen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "spielplatz-tour",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "steine-mandala",
+    "locale": "de-DE",
+    "title": "Stein‑Mandala: Muster legen wie kleine Künstler",
+    "teaser": "Kiesel sortieren, Muster legen, umsortieren – leises Konzentrationsabenteuer.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 50,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "fine_motor",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "5–10 Steine sammeln (groß genug)."
+      },
+      {
+        "id": "step-2",
+        "text": "Muster legen: Linie/Kreis/Schnecke."
+      },
+      {
+        "id": "step-3",
+        "text": "Wechselspiel: du legst, dein Kind legt."
+      },
+      {
+        "id": "step-4",
+        "text": "Umsortieren ist erlaubt – neue Version feiern."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Foto optional, dann Steine zurück."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind alles zerstört: „Oh! Remix!“ – nicht korrigieren."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Stein‑Mandala: Muster legen wie kleine Künstler auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "choking"
+      ],
+      "mitigations": [
+        "Nur große Steine",
+        "Regel + sofortiger Wechsel bei Werfen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie, wenn Gegenstände in den Mund genommen werden."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "steine-mandala",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "balancierpfad",
+    "locale": "de-DE",
+    "title": "Balancier‑Pfad: Bordsteine, Wurzeln, Linien",
+    "teaser": "Mount‑Everest‑Gefühl auf 5 cm Höhe: Balance als Gehirntraining.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement"
+    ],
+    "developmentGoals": [
+      "gross_motor"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": false,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Level 1: 3× über eine Linie laufen (du gehst daneben)."
+      },
+      {
+        "id": "step-2",
+        "text": "Level 2: 5–10 Schritte über unebenes Terrain (Wurzeln)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Challenge: bis zur Bank (kurzer Endpunkt)."
+      },
+      {
+        "id": "step-4",
+        "text": "Reset: 30 Sekunden „Katze dehnen“."
+      },
+      {
+        "id": "step-5",
+        "text": "Wiederholen, wenn dein Kind will."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht will: du balancierst, dein Kind ist Punkte‑Richterin."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Balancier‑Pfad: Bordsteine, Wurzeln, Linien auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Niedrige Elemente, Handkontakt",
+        "Bei Nässe Spiel wechseln"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "balancierpfad",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "foto-geschichte",
+    "locale": "de-DE",
+    "title": "Mini‑Foto‑Geschichte: 6 Bilder, 1 Abenteuer",
+    "teaser": "6 Stationen, 6 Fotos – aus einem Spaziergang wird eine Erzählung.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 55,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "6 sehr nahe Stationen wählen (Start → Ziel)."
+      },
+      {
+        "id": "step-2",
+        "text": "An jeder Station 1 Foto (dein Kind darf 2–3 drücken)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Ritual: „Klick – geschafft!“"
+      },
+      {
+        "id": "step-4",
+        "text": "Zu Hause anschauen: dein Kind erzählt (Frage: „Und dann?“)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Beste Frage: „Und dann?“ (statt „Was ist das?“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Foto‑Geschichte: 6 Bilder, 1 Abenteuer auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Fotos nur im Stehen, nicht beim Laufen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "foto-geschichte",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "duft-memo",
+    "locale": "de-DE",
+    "title": "Duft‑Memo: Riechen wie ein Spürhund",
+    "teaser": "Gras, Erde, Rinde – 4 Düfte reichen für ein überraschend intensives Abenteuer.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 60,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Regel: Nur riechen, nicht essen, nicht ins Auge fassen."
+      },
+      {
+        "id": "step-2",
+        "text": "4 Stationen: Gras, Erde, Rinde, (optional) Blüte."
+      },
+      {
+        "id": "step-3",
+        "text": "Memo: dein Kind riecht, du rätst (Gras oder Erde?)."
+      },
+      {
+        "id": "step-4",
+        "text": "Abschluss: Hände reinigen, 1 Lieblingsduft benennen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind überall „Pups“ riecht: nicht korrigieren – Humor nutzen."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Duft‑Memo: Riechen wie ein Spürhund auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "allergens",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Kurz halten, Hände reinigen",
+        "Blüten nur aus Distanz"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "duft-memo",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "bank-hopping",
+    "locale": "de-DE",
+    "title": "Bank‑Hopping: 10 Bänke, 10 Mini‑Spiele",
+    "teaser": "Bänke als Checkpoints: kurze Spiele + klare Übergänge statt Endloslaufen.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 55,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "mindfulness",
+      "social"
+    ],
+    "developmentGoals": [
+      "social_emotional"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Route wählen: 4–10 Bänke (realistisch)."
+      },
+      {
+        "id": "step-2",
+        "text": "Pro Bank 1 Mini‑Spiel (Tierpose, zählen, winken, Snack)."
+      },
+      {
+        "id": "step-3",
+        "text": "Abschlussbank: „Was war die beste Bank?“"
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht weiterwill: U‑Boot‑Story („Wir tauchen zur nächsten Bank auf“)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Bank‑Hopping: 10 Bänke, 10 Mini‑Spiele auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic",
+        "weather_exposure"
+      ],
+      "mitigations": [
+        "Ruhige Bänke wählen",
+        "Im Winter Bank nur als kurzer Checkpoint"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "bank-hopping",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "formen-schnitzeljagd",
+    "locale": "de-DE",
+    "title": "Formen‑Schnitzeljagd: Kreis, Dreieck, Quadrat",
+    "teaser": "Formen sind überall – ihr sammelt Funde und macht daraus eine Mini‑Quest.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "3 Formen wählen: Kreis, Quadrat/Rechteck, Dreieck (optional)."
+      },
+      {
+        "id": "step-2",
+        "text": "Pro Form 2–3 Funde finden (Stehenbleiben‑Regel!)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Feier pro Fund („Gefunden!“)."
+      },
+      {
+        "id": "step-4",
+        "text": "Abschluss: dein Kind malt eine Form mit dem Finger in Sand (wenn möglich)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "„Ungefähr rund“ ist korrekt. Kein Korrigieren nötig."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Formen‑Schnitzeljagd: Kreis, Dreieck, Quadrat auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Stehenbleiben‑Regel",
+        "Ruhige Wege"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "formen-schnitzeljagd",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-botaniker",
+    "locale": "de-DE",
+    "title": "Mini‑Botaniker: Pflanzen beobachten (ohne Pflücken)",
+    "teaser": "Texturen, Grüntöne, Mini‑Tierwelt – Forschen mit Respekt.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 50,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "social_emotional",
+      "sensory",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Forscher‑Rolle: „Wir sind vorsichtig.“"
+      },
+      {
+        "id": "step-2",
+        "text": "3 Texturen finden: glatt/rau/flauschig (wenn vorhanden)."
+      },
+      {
+        "id": "step-3",
+        "text": "2 Grüntöne finden: hell/dunkel."
+      },
+      {
+        "id": "step-4",
+        "text": "Mini‑Tierwelt schauen: Ameise/Käfer – nur beobachten."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: „Danke, Wiese.“"
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Regeln über Rolle: „Forscher sind vorsichtig“ statt „Nein!“."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Botaniker: Pflanzen beobachten (ohne Pflücken) auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "allergens"
+      ],
+      "mitigations": [
+        "Nur bekannte Dinge anfassen",
+        "Hände reinigen, kurz halten"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-botaniker",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wind-orchester",
+    "locale": "de-DE",
+    "title": "Wind‑Orchester: Bänder, Blätter, Geräusche",
+    "teaser": "Ein Band macht Wind sichtbar – ihr werdet Musiker und Dirigentin.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "creative",
+      "wind"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "windy",
+      "cloudy",
+      "cold"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Band/Tuch als Windfahne nutzen."
+      },
+      {
+        "id": "step-2",
+        "text": "10 Sekunden Wind hören: „Wind redet.“"
+      },
+      {
+        "id": "step-3",
+        "text": "Orchester: schnell/langsam, laut/leise (Bewegungen)."
+      },
+      {
+        "id": "step-4",
+        "text": "Windrennen: 15–20 Schritte, dann Pause."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Verbeugen und einpacken."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "dein Kind kann Dirigentin sein – du spielst mit."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Wind‑Orchester: Bänder, Blätter, Geräusche auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "weather_exposure",
+        "tools"
+      ],
+      "mitigations": [
+        "Schichten, kurze Dauer",
+        "Kurzes weiches Band"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "wind-orchester",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "spuren-suche",
+    "locale": "de-DE",
+    "title": "Spuren‑Suche: Wer war hier?",
+    "teaser": "Nach Regen wird der Park zum Krimi: Schuh‑, Reifen‑, Pfotenspuren finden.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 50,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "learning"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "rainy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Detektiv‑Story: „Wir lesen den Boden.“"
+      },
+      {
+        "id": "step-2",
+        "text": "Spur 1: Mensch (Schuhprofil)."
+      },
+      {
+        "id": "step-3",
+        "text": "Spur 2: Fahrzeug (Reifenlinie)."
+      },
+      {
+        "id": "step-4",
+        "text": "Spur 3: Tier (Hund/Vogel – oder „unsichtbar“)."
+      },
+      {
+        "id": "step-5",
+        "text": "dein Kind macht eigene Spur (Fuß in Sand)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind „Dino!“ sagt: akzeptieren. Das ist Kleinkind‑Logik – und sie funktioniert."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Spuren‑Suche: Wer war hier auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "animals",
+        "falls_slips",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Nur Wege, du scannst zuerst",
+        "Griffige Schuhe, Tempo runter"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen.",
+        "Vergrößert sofort den Abstand, wenn ein Tier Unruhe oder Abwehr zeigt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "spuren-suche",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "muell-helden",
+    "locale": "de-DE",
+    "title": "Mini‑Müllhelden: 10 Teile sammeln, Park retten",
+    "teaser": "Kurze Action mit Wirkung: dein Kind spotten lassen, du sammelst sicher ein.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "social"
+    ],
+    "developmentGoals": [
+      "social_emotional"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Rollen: dein Kind ist Spotter, du bist Sammler."
+      },
+      {
+        "id": "step-2",
+        "text": "Regeln: NIE Scherben, NIE Spritzen, NIE Kippen, NIE Flüssigkeiten."
+      },
+      {
+        "id": "step-3",
+        "text": "Mission: 10 sichere Teile finden (Papier/Folie)."
+      },
+      {
+        "id": "step-4",
+        "text": "Entsorgen + Hände reinigen."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: High‑Five („Park gerettet“)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Kein „Ih“. Frame positiv: „Wir helfen dem Park.“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Müllhelden: 10 Teile sammeln, Park retten auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "elevated",
+      "supervision": "continuous_active",
+      "hazards": [
+        "sharp_objects",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "dein Kind fasst nichts an",
+        "Nur sichere Teile, Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "muell-helden",
+      "editorialStatus": "rejected",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "abend-daemmerungsrunde",
+    "locale": "de-DE",
+    "title": "Dämmerungsrunde: Laternen & leise Schritte",
+    "teaser": "Mini‑Abendabenteuer: Laternen zählen, leise gehen, sicher zurück.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 30,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "mindfulness",
+      "evening"
+    ],
+    "developmentGoals": [
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "cloudy",
+      "cold",
+      "sunny",
+      "rainy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Start‑Ritual: „Leise wie Katzen.“"
+      },
+      {
+        "id": "step-2",
+        "text": "Bis zur 1. Laterne laufen, kurz stoppen, zählen."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Quest: hellste Laterne finden / 1 Stern suchen (optional)."
+      },
+      {
+        "id": "step-4",
+        "text": "Bis zur 3. Laterne (oder vorher) – dann zurück."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: „Gute Nacht, Park.“"
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind Angst bekommt: Gefühl benennen, umdrehen, fertig. Kein Überreden."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Dämmerungsrunde: Laternen & leise Schritte auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "elevated",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic"
+      ],
+      "mitigations": [
+        "Beleuchtete Wege, Handkontakt",
+        "Sehr kurze Dauer"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "abend-daemmerungsrunde",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wetter-detektiv",
+    "locale": "de-DE",
+    "title": "Wetter‑Detektiv: Wolken, Wind & Temperatur",
+    "teaser": "dein Kind wird Wetterdetektivin: fühlen, schauen, vergleichen – und daraus eine Mini‑Wettervorhersage machen.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "learning",
+      "mindfulness",
+      "social"
+    ],
+    "developmentGoals": [
+      "language",
+      "sensory",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "rainy",
+      "windy",
+      "cold",
+      "hot"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mission: „Heute sammeln wir Wetter‑Hinweise.“"
+      },
+      {
+        "id": "step-2",
+        "text": "Wind testen: Haare/Blätter beobachten (Band optional)."
+      },
+      {
+        "id": "step-3",
+        "text": "Wolken schauen: weiß/grau, schnell/langsam (Wolkenrennen)."
+      },
+      {
+        "id": "step-4",
+        "text": "Temperatur fühlen: Sonne vs. Schatten (kurz)."
+      },
+      {
+        "id": "step-5",
+        "text": "Mini‑Report: dein Kind sagt „Heute ist …“ (kalt/warm/windig)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Keine Korrektur („falsch“). Du ergänzt: „Ja – und ich spüre auch Wind!“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Wetter‑Detektiv: Wolken, Wind & Temperatur auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure"
+      ],
+      "mitigations": [
+        "Dauer an Wetter anpassen, Wasser/Schichten"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "wetter-detektiv",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "kreide-wegekunst",
+    "locale": "de-DE",
+    "title": "Weg‑Kunst mit Kreide",
+    "teaser": "Kreide macht aus Asphalt eine Bühne – Spuren hinterlassen ohne Stress.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "fine_motor"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Atelier‑Zone festlegen (klein!)."
+      },
+      {
+        "id": "step-2",
+        "text": "Mini‑Projekt: 10 Punkte malen und verbinden / 1 Straße zeichnen."
+      },
+      {
+        "id": "step-3",
+        "text": "dein Kind läuft die Linie ab (Bewegung!)."
+      },
+      {
+        "id": "step-4",
+        "text": "Bonus: 1 Symbol gemeinsam (Herz/Kreis)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Kreide einpacken, Hände reinigen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht malen will: du malst, dein Kind läuft die Linie ab."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Weg‑Kunst mit Kreide auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic",
+        "chemicals"
+      ],
+      "mitigations": [
+        "Hände reinigen, nicht pusten",
+        "Ruhige Stelle wählen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "kreide-wegekunst",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-schatzkarte",
+    "locale": "de-DE",
+    "title": "Mini‑Schatzkarte: 3 Punkte zum Ziel",
+    "teaser": "Start → Bank → Baum → Ziel: Karte als Quest‑Magie (ohne Aufwand).",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 55,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 2,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "learning"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "cognitive"
+    ],
+    "materialsRequired": [
+      "paper",
+      "pens"
+    ],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "rainy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mini‑Karte malen (Strichmännchen‑Qualität reicht)."
+      },
+      {
+        "id": "step-2",
+        "text": "3 Stationen nahe beieinander: Start → Punkt 1 → Punkt 2 → Ziel."
+      },
+      {
+        "id": "step-3",
+        "text": "dein Kind trägt die Karte (Navigatorin)."
+      },
+      {
+        "id": "step-4",
+        "text": "An jeder Station: Mini‑Feier (Stempel/High‑Five)."
+      },
+      {
+        "id": "step-5",
+        "text": "Schatz am Ziel: Snack oder Pause."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind unentschlossen ist: 3 Sekunden – dann wählst du."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Schatzkarte: 3 Punkte zum Ziel auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Handkontakt an Übergängen",
+        "Ruhige Wege"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-schatzkarte",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "stoecke-trommeln",
+    "locale": "de-DE",
+    "title": "Stock‑Trommeln: Rhythmus im Park",
+    "teaser": "Call‑and‑Response auf Baumstümpfen – laut sein, aber sicher und gemeinsam.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "creative"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "social_emotional"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "2 kurze, stumpfe Stöcke finden."
+      },
+      {
+        "id": "step-2",
+        "text": "Regel: Stöcke bleiben unten (unter Hüfte)."
+      },
+      {
+        "id": "step-3",
+        "text": "Du klopfst 3 Schläge – dein Kind antwortet."
+      },
+      {
+        "id": "step-4",
+        "text": "Tempo wechseln: langsam/schnell, leise/laut."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Konzert‑Verbeugen, Stöcke zurücklegen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "dein Kind kann Dirigentin sein – du trommelst."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Stock‑Trommeln: Rhythmus im Park auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "tools"
+      ],
+      "mitigations": [
+        "Kurze Stöcke, klare Regel",
+        "Bei „Hauen“ sofort Wechsel"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "stoecke-trommeln",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-bootrennen",
+    "locale": "de-DE",
+    "title": "Mini‑Bootrennen mit Blättern",
+    "teaser": "Blätter als Boote – Wasserwege beobachten (mit Abstand, sicher!).",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "mindfulness",
+      "water"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "2–3 große Blätter vom Boden finden (nicht pflücken)."
+      },
+      {
+        "id": "step-2",
+        "text": "Startlinie festlegen (mit Abstand zum Wasser)."
+      },
+      {
+        "id": "step-3",
+        "text": "Blätter loslassen, beobachten, anfeuern."
+      },
+      {
+        "id": "step-4",
+        "text": "Wenn’s hängen bleibt: Story („Boot hat Pause“)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Blätter zurück, Hände reinigen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind näher will: „Boote fahren ohne uns“ + neue Blätter suchen."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Bootrennen mit Blättern auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "water",
+        "falls_slips",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Abstand halten, griffige Stelle",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie sofort, sobald Aufsicht in Griffweite nicht durchgehend möglich ist.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-bootrennen",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-geschenke-fuer-baeume",
+    "locale": "de-DE",
+    "title": "Mini‑Geschenke für Bäume: Natur‑Kunst ohne Pflücken",
+    "teaser": "Bodenfunde als Kranz/Spirale am Baumfuß – Dankbarkeit + Kreativität.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 30,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "fine_motor",
+      "social_emotional",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "„Freundebaum“ auswählen: dein Kind entscheidet."
+      },
+      {
+        "id": "step-2",
+        "text": "Nur Bodenfunde sammeln (Blätter, kleine Stöcke, Steine – groß genug)."
+      },
+      {
+        "id": "step-3",
+        "text": "Am Baumfuß eine Spirale oder einen Kranz legen."
+      },
+      {
+        "id": "step-4",
+        "text": "Mini‑Ritual: „Danke, Baum“ (oder winken)."
+      },
+      {
+        "id": "step-5",
+        "text": "Alles so lassen, dass niemand stolpert – dann weiter."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind zerstört/umsortiert: „Neue Version!“ – das ist der Prozess."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Geschenke für Bäume: Natur‑Kunst ohne Pflücken auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "choking",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Große Funde",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie, wenn Gegenstände in den Mund genommen werden."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-geschenke-fuer-baeume",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "morgentau-expedition",
+    "locale": "de-DE",
+    "title": "Morgentau‑Expedition",
+    "teaser": "Früh raus: Glitzer‑Gras, leise Welt und kurze Mini‑Missionen.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 35,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "cold",
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mission: „Wo glitzert es am meisten?“"
+      },
+      {
+        "id": "step-2",
+        "text": "Tautropfen zählen (eins, zwei, viele)."
+      },
+      {
+        "id": "step-3",
+        "text": "Sonne/Schatten vergleichen (kurz)."
+      },
+      {
+        "id": "step-4",
+        "text": "2 kurze Laufstücke, damit dein Kind warm bleibt."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: „Tautropfen‑Tschüss“ und zurück."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind müde ist: nur 1 Glitzer‑Spot, dann Ende."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Morgentau‑Expedition auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Kurze Dauer, warm anziehen",
+        "Griffige Wege"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "morgentau-expedition",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "regen-orchester",
+    "locale": "de-DE",
+    "title": "Regen‑Orchester unter Bäumen",
+    "teaser": "Regen klingt überall anders – ihr hört, vergleicht und klatscht den Rhythmus.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 30,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness",
+      "rain"
+    ],
+    "developmentGoals": [
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "rainy",
+      "cloudy",
+      "cold"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "10–20 Sekunden nur hören."
+      },
+      {
+        "id": "step-2",
+        "text": "Regen auf Blättern vs. Boden vergleichen."
+      },
+      {
+        "id": "step-3",
+        "text": "Rhythmus klatschen oder stampfen (leise)."
+      },
+      {
+        "id": "step-4",
+        "text": "Kurze Bewegungsschleife gegen Auskühlung."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Orchester‑Verbeugen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Nenn den Regen einen Trommler – Story macht’s leichter."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Regen‑Orchester unter Bäumen auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Kurze Dauer, Schichten",
+        "Ruhige, griffige Wege",
+        "Bei Gewitter sofort rein"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "regen-orchester",
+      "editorialStatus": "rejected",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "drachen-impro",
+    "locale": "de-DE",
+    "title": "Impro‑Drachen mit Tuch",
+    "teaser": "Wind sichtbar machen: Ein Tuch wird zum Drachen, dein Kind zur Dirigentin.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "high",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "wind"
+    ],
+    "developmentGoals": [
+      "gross_motor"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "windy",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Wind finden: Tuch hochhalten, Bewegung beobachten."
+      },
+      {
+        "id": "step-2",
+        "text": "Drachenflug: langsam laufen → Tuch steigt, schneller → tanzt."
+      },
+      {
+        "id": "step-3",
+        "text": "Windrennen: 15–20 Schritte, dann Pause."
+      },
+      {
+        "id": "step-4",
+        "text": "Drachen schlafen legen (Tuch zusammenfalten)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "dein Kind darf bestimmen: schnell/langsam. Kontrolle senkt Widerstand."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Impro‑Drachen mit Tuch auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Schichten, kurze Dauer",
+        "Nur sichere Laufstrecken"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "drachen-impro",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "schatten-theater",
+    "locale": "de-DE",
+    "title": "Schatten‑Theater",
+    "teaser": "Hände werden Tiere, Schatten werden Story – Theater ohne Bühne.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Bühne suchen (hell, sicher, abseits Radweg)."
+      },
+      {
+        "id": "step-2",
+        "text": "2–3 Figuren machen (Vogel, Monsterkralle)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mini‑Story in 3 Akten: Start – Problem – Lösung."
+      },
+      {
+        "id": "step-4",
+        "text": "dein Kind bestimmt Rollen, du spielst mit."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: „Vorhang zu“ + Verbeugen."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht will: 1 Figur + 1 Gag reicht oft."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Schatten‑Theater auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "weather_exposure",
+        "traffic"
+      ],
+      "mitigations": [
+        "Schattenpausen, Wasser",
+        "Ruhige Stelle wählen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "schatten-theater",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "baumstamm-parcours",
+    "locale": "de-DE",
+    "title": "Baumstamm‑Parcours",
+    "teaser": "Klettern in sicherer Dosis: niedrige Stämme, kleine Levels, klare Regeln.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "high",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": false,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Regel: nur so hoch, dass du jederzeit halten kannst."
+      },
+      {
+        "id": "step-2",
+        "text": "Level 1: draufsteigen + 3–6 Schritte gehen."
+      },
+      {
+        "id": "step-3",
+        "text": "Level 2: Stamm → Boden → Stamm (kleine Übergänge)."
+      },
+      {
+        "id": "step-4",
+        "text": "Superhelden‑Stopp: auf Kommando stehen bleiben."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Siegerpose + runter (fertig ist fertig)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind „noch höher“ will: „Heute nur die niedrigen Drachen“ + Alternative anbieten."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Baumstamm‑Parcours auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "falls_slips",
+        "sharp_objects"
+      ],
+      "mitigations": [
+        "Niedrige Elemente, Griffnähe",
+        "Oberfläche prüfen, ggf. wechseln"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "baumstamm-parcours",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "kaefer-detektive",
+    "locale": "de-DE",
+    "title": "Käfer‑Detektive: Mini‑Safari am Wiesenrand",
+    "teaser": "Mit Forscherblick: kleine Krabbler finden, beobachten, beschreiben.",
+    "ageMinMonths": 28,
+    "ageMaxMonths": 72,
+    "durationMinutes": 50,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "social_emotional",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Forscher‑Regel: Wir gucken mit Augen, nicht mit Mund – und lassen Tiere in Ruhe."
+      },
+      {
+        "id": "step-2",
+        "text": "Mission 1: Finde 1 Ameise oder Käfer (auch kurz zählt)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mission 2: Beobachte 10 Sekunden: läuft, krabbelt, fliegt?"
+      },
+      {
+        "id": "step-4",
+        "text": "Mission 3: „Käfer‑Interview“: Du fragst, dein Kind antwortet (fantasieren erlaubt)."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Hände reinigen + „Danke, kleine Tiere“."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind anfassen will: Alternative geben – „Zeig ganz nah dran, ohne zu berühren.“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Käfer‑Detektive: Mini‑Safari am Wiesenrand auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "animals",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Nicht im hohen Gras wühlen, Abstand halten",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Vergrößert sofort den Abstand, wenn ein Tier Unruhe oder Abwehr zeigt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "kaefer-detektive",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "sonnenblumen-zaehlung",
+    "locale": "de-DE",
+    "title": "Gelb‑Mission: Sonnenblumen zählen (oder gelbe Blüten)",
+    "teaser": "Zählen, vergleichen, suchen: gelbe Blüten werden zur Mini‑Mathe‑Quest.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 60,
+    "durationMinutes": 45,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "learning",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Mission: Heute suchen wir GELB."
+      },
+      {
+        "id": "step-2",
+        "text": "Finde 5 gelbe Dinge (Blüten, Schilder, Jacken – alles zählt)."
+      },
+      {
+        "id": "step-3",
+        "text": "Zählen: Wie viele gelbe Blüten siehst du? (eins, zwei, viele)."
+      },
+      {
+        "id": "step-4",
+        "text": "Vergleich: Welche ist größer/kleiner?"
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: 1 gelbe Sache fotografieren oder zeichnen (optional)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Nicht korrigieren: „Ich sehe auch viele – lass uns zusammen schauen.“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Gelb‑Mission: Sonnenblumen zählen (oder gelbe Blüten) auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "low",
+      "supervision": "within_reach",
+      "hazards": [
+        "allergens"
+      ],
+      "mitigations": [
+        "Kurz halten, Hände reinigen, Distanz zu Blüten"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "sonnenblumen-zaehlung",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "frost-spaziergang",
+    "locale": "de-DE",
+    "title": "Frost‑Spaziergang: Knirschen, Atemwolken, Eis‑Glitzer",
+    "teaser": "Winter‑Quest: knirschenden Boden hören, Atemwolken sehen – kurz, warm, sicher.",
+    "ageMinMonths": 27,
+    "ageMaxMonths": 72,
+    "durationMinutes": 30,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "mindfulness",
+      "winter"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "cold",
+      "cloudy",
+      "sunny"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Warm‑up: Atemwolken machen („Drachenatem“)."
+      },
+      {
+        "id": "step-2",
+        "text": "Mission 1: 3 knirschende Stellen finden (Kies/Blätter/Schnee)."
+      },
+      {
+        "id": "step-3",
+        "text": "Mission 2: Eis‑Glitzer suchen (Reif am Grasrand – nur schauen)."
+      },
+      {
+        "id": "step-4",
+        "text": "2 kurze Laufstücke, damit dein Kind warm bleibt."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Wärme‑Bank kurz oder direkt nach Hause."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Erst Gefühl benennen („du frierst“), dann Lösung (kurz rennen)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Frost‑Spaziergang: Knirschen, Atemwolken, Eis‑Glitzer auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "elevated",
+      "supervision": "within_reach",
+      "hazards": [
+        "weather_exposure",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "Griffige Wege, Tempo runter",
+        "Kurz halten, warm anziehen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie bei Gewitter, extremer Hitze oder Kälte sowie bei nasser, kalter Kleidung.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "frost-spaziergang",
+      "editorialStatus": "rejected",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "mini-kompass-abenteuer",
+    "locale": "de-DE",
+    "title": "Mini‑Kompass‑Abenteuer: Links, rechts, geradeaus!",
+    "teaser": "Orientierung als Spiel: dein Kind entscheidet an Weggabelungen, ihr schafft Etappen.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 55,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "medium",
+    "caregiverEffort": "medium",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "movement",
+      "learning"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": false,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "dein Kind ist Navigatorin – Entscheidungen im Stehen treffen."
+      },
+      {
+        "id": "step-2",
+        "text": "Weggabelung 1: links/rechts wählen (du bestätigst)."
+      },
+      {
+        "id": "step-3",
+        "text": "Etappe: 60–100 Schritte bis zur nächsten Marke (Bank/Baum)."
+      },
+      {
+        "id": "step-4",
+        "text": "Weggabelung 2: wieder wählen; Weg bekommt Quest‑Namen."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: zu klar definiertem Ziel (Start/Bank/Spielplatz)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nicht wählen kann: 3 Sekunden, dann wählst du – Druck rausnehmen."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Mini‑Kompass‑Abenteuer: Links, rechts, geradeaus auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic",
+        "falls_slips"
+      ],
+      "mitigations": [
+        "An Gabelungen stoppen + Handkontakt",
+        "Ruhige Wege"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist.",
+        "Beendet sie bei rutschigem Untergrund oder wenn sichere Bewegungen nicht mehr gelingen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "mini-kompass-abenteuer",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "natur-farblabor",
+    "locale": "de-DE",
+    "title": "Natur‑Farblabor: Palette sammeln wie ein Künstler",
+    "teaser": "Bodenfunde als Farbpalette: hell → dunkel sortieren – ruhig, kreativ, sehr kleinkindfreundlich.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 55,
+    "prepMinutes": 6,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "nature",
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "gross_motor",
+      "fine_motor",
+      "sensory"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Regel: Nur Bodenfunde, nichts abreißen."
+      },
+      {
+        "id": "step-2",
+        "text": "5 Grüntöne (oder hell/dunkel) finden."
+      },
+      {
+        "id": "step-3",
+        "text": "2 Brauntöne (Erde/Rinde/trockene Blätter) finden."
+      },
+      {
+        "id": "step-4",
+        "text": "Palette legen: hell → dunkel sortieren."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Foto optional, alles zurückgeben."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Umsortieren ist Lernen: „Neue Version!“"
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Natur‑Farblabor: Palette sammeln wie ein Künstler auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "choking",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Große Funde, bei Mundphase nur schauen",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Beendet sie, wenn Gegenstände in den Mund genommen werden."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "natur-farblabor",
+      "editorialStatus": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "hunde-beobachtungsrunde",
+    "locale": "de-DE",
+    "title": "Hunde‑Beobachtungsrunde: Respekt‑Training mit Abstand",
+    "teaser": "Hunde anschauen, beschreiben, Regeln lernen: fragen, Abstand, Hände sauber.",
+    "ageMinMonths": 30,
+    "ageMaxMonths": 72,
+    "durationMinutes": 45,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "learning",
+      "social"
+    ],
+    "developmentGoals": [
+      "language",
+      "social_emotional",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "cold"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": false
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Regel: Hunde erst aus Distanz anschauen – anfassen nur nach Erlaubnis."
+      },
+      {
+        "id": "step-2",
+        "text": "3 Hunde beobachten: groß/klein, schnell/langsam."
+      },
+      {
+        "id": "step-3",
+        "text": "„Hund spricht“: dein Kind erfindet Gedanken (Story statt Nähe)."
+      },
+      {
+        "id": "step-4",
+        "text": "Optional 1 kurzer Kontakt, wenn Besitzer zustimmt und Hund ruhig ist."
+      },
+      {
+        "id": "step-5",
+        "text": "Abschluss: Hände reinigen + „Danke, Hunde“."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind losstürmt: ruhig blocken + „Stopp. Fragen.“ (kein Schimpfen)."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Hunde‑Beobachtungsrunde: Respekt‑Training mit Abstand auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "elevated",
+      "supervision": "continuous_active",
+      "hazards": [
+        "animals",
+        "hygiene_biohazard"
+      ],
+      "mitigations": [
+        "Nur mit Erlaubnis + ruhige Hunde, Abstand halten",
+        "Hände reinigen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Vergrößert sofort den Abstand, wenn ein Tier Unruhe oder Abwehr zeigt."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "hunde-beobachtungsrunde",
+      "editorialStatus": "rejected",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "park-geschichten-bank",
+    "locale": "de-DE",
+    "title": "Park‑Geschichten‑Bank: 5 Minuten Fantasie, 1 große Story",
+    "teaser": "Eine Bank wird zur Bühne: ihr erfindet zusammen eine Mini‑Geschichte in 3 Akten.",
+    "ageMinMonths": 24,
+    "ageMaxMonths": 72,
+    "durationMinutes": 40,
+    "prepMinutes": 3,
+    "setting": "outdoor",
+    "childEnergy": "low",
+    "caregiverEffort": "low",
+    "estimatedCostEur": 0,
+    "requiresCar": false,
+    "themes": [
+      "creative",
+      "mindfulness"
+    ],
+    "developmentGoals": [
+      "language",
+      "social_emotional",
+      "cognitive"
+    ],
+    "materialsRequired": [],
+    "weatherFit": [
+      "sunny",
+      "cloudy",
+      "cold",
+      "rainy"
+    ],
+    "accessibility": {
+      "strollerSuitable": true,
+      "lowSensory": true,
+      "stepFree": true
+    },
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "„Das ist unsere Geschichten‑Bank.“"
+      },
+      {
+        "id": "step-2",
+        "text": "Akt 1: Hauptfigur wählen (dein Kind entscheidet)."
+      },
+      {
+        "id": "step-3",
+        "text": "Akt 2: Problem (z. B. Vogel sucht Hut)."
+      },
+      {
+        "id": "step-4",
+        "text": "Akt 3: Lösung (dein Kind entscheidet) + Happy End."
+      },
+      {
+        "id": "step-5",
+        "text": "Optional: Blatt/Stock als Requisit (nur Bodenfunde)."
+      }
+    ],
+    "parentPrompts": [
+      {
+        "kind": "do",
+        "text": "Wenn dein Kind nur Quatsch sagt: übertreiben und mitgehen – Humor ist Kooperation."
+      }
+    ],
+    "variants": {
+      "quieter": {
+        "title": "Ruhigere Version",
+        "summary": "Reduziert Park‑Geschichten‑Bank: 5 Minuten Fantasie, 1 große Story auf einen kurzen, reizarmen Kern.",
+        "steps": [
+          "Wählt nur eine sichere Station und bleibt dort fünf bis zehn Minuten.",
+          "Macht jederzeit eine Pause und beendet die Aktivität beim ersten Stresssignal."
+        ]
+      },
+      "moreActive": {
+        "title": "Aktivere Version",
+        "summary": "Ergänzt kontrollierte Bewegung, ohne Aufsicht oder Sicherheitsabstände zu verändern.",
+        "steps": [
+          "Geht zwischen zwei sicheren Stationen etwas zügiger.",
+          "Wechselt mit ruhigen Beobachtungspausen ab; kein Rennen an Wegen oder Hindernissen."
+        ]
+      },
+      "indoor": {
+        "title": "Nach drinnen",
+        "summary": "Übertragt Beobachten, Benennen und Erzählen an einen sicheren Platz in der Wohnung.",
+        "steps": [
+          "Wählt ein Fenster oder eine freie Bodenfläche ohne Kletter- und Stolperstellen.",
+          "Spielt die Idee mit Blicken, Gesten und einer kurzen Geschichte statt mit Außenmaterial nach."
+        ]
+      },
+      "noMaterials": {
+        "title": "Ohne Material",
+        "summary": "Nutzt nur Wahrnehmen, Zeigen, Bewegen und Erzählen.",
+        "steps": [
+          "Lasst alle Gegenstände weg und wählt eine Beobachtungsmission.",
+          "Beendet mit einem gemeinsamen Satz darüber, was euch aufgefallen ist."
+        ]
+      }
+    },
+    "safety": {
+      "level": "medium",
+      "supervision": "continuous_active",
+      "hazards": [
+        "traffic",
+        "sensory_overload"
+      ],
+      "mitigations": [
+        "5–10 Minuten Story, dann weiter",
+        "Ruhige Bank wählen"
+      ],
+      "stopConditions": [
+        "Beendet die Aktivität, wenn dein Kind müde, überfordert oder unsicher wirkt.",
+        "Wechselt den Ort, wenn kein sicherer Abstand zu Straßen und Radwegen möglich ist.",
+        "Geht an einen ruhigeren Ort, sobald Geräusche oder Begegnungen Stress auslösen."
+      ]
+    },
+    "provenance": {
+      "kind": "curated",
+      "sourceRepo": "KleinerBaum/Miris-Mikroabenteuer-Guide-2026",
+      "sourceCommit": "c56c8deb4ff152e606f62923403c6cd38082f6ab",
+      "sourceId": "park-geschichten-bank",
+      "editorialStatus": "approved",
+      "reviewedAt": "2026-07-20T00:00:00.000Z"
+    }
+  }
+]

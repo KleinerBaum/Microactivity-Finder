@@ -1,0 +1,52 @@
+{
+  "name": "miris-mikroabenteuer-sites",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "vinext typegen && tsc --noEmit",
+    "test": "vitest run --exclude tests/contract/**",
+    "test:contract": "vitest run tests/contract",
+    "test:e2e": "playwright test",
+    "test:e2e:server": "tsx scripts/prepare-e2e-server.ts && vinext dev --hostname 127.0.0.1 --port 4173",
+    "check:compat": "vinext check",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:contract && npm run check:compat",
+    "audit:content": "tsx scripts/audit-content.ts"
+  },
+  "dependencies": {
+    "openai": "6.48.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-server-dom-webpack": "19.2.7",
+    "vinext": "1.0.0-beta.2",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.61.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "@vitejs/plugin-rsc": "0.5.28",
+    "fast-check": "4.9.0",
+    "globals": "17.7.0",
+    "jsdom": "29.1.1",
+    "tsx": "4.20.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0",
+    "vite": "8.1.5",
+    "vitest": "4.1.10"
+  }
+}
