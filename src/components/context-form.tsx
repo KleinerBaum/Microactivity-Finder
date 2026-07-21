@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useMemo, useRef, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   AGE_BANDS,
   AGE_BAND_LABELS,
@@ -45,6 +45,12 @@ export function ContextForm({ initialQuery = "" }: { initialQuery?: string }) {
   const seed = new Date().toLocaleDateString("sv-SE");
   const initialValues = useMemo(() => new URLSearchParams(initialQuery), [initialQuery]);
 
+  useEffect(() => {
+    if (errors.length > 0) {
+      errorRef.current?.focus();
+    }
+  }, [errors]);
+
   function validate(event: FormEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget);
     const missing = REQUIRED_GROUPS.filter(({ name }) => !data.get(name));
@@ -55,7 +61,6 @@ export function ContextForm({ initialQuery = "" }: { initialQuery?: string }) {
 
     event.preventDefault();
     setErrors(missing.map(({ label }) => `Bitte wähle ${label} aus.`));
-    requestAnimationFrame(() => errorRef.current?.focus());
   }
 
   return (

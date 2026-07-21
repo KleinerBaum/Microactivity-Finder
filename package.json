@@ -7,7 +7,7 @@
     "node": ">=24.18.0"
   },
   "scripts": {
-    "dev": "vinext dev",
+    "dev": "vite",
     "build": "vinext build",
     "start": "vinext start",
     "lint": "eslint . --max-warnings=0",
@@ -15,7 +15,7 @@
     "test": "vitest run --exclude tests/contract/**",
     "test:contract": "vitest run tests/contract",
     "test:e2e": "playwright test",
-    "test:e2e:server": "tsx scripts/prepare-e2e-server.ts && vinext dev --hostname 127.0.0.1 --port 4173",
+    "test:e2e:server": "node --import tsx scripts/prepare-e2e-server.ts && vinext dev --hostname 127.0.0.1 --port 4173",
     "check:compat": "vinext check",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:contract && npm run check:compat",
     "audit:content": "tsx scripts/audit-content.ts"

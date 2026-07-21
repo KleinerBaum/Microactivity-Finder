@@ -44,6 +44,24 @@ test("completes the curated core flow at the configured viewport", async ({ page
   await assertNoPageOverflow(page);
 });
 
+test("carries the quick start into the full safety context without inventing energy", async ({ page }) => {
+  await page.goto("/");
+  await waitForApp(page);
+
+  await page.getByRole("radio", { name: "2–3 Jahre" }).check();
+  await page.getByLabel("Zeit").selectOption("30");
+  await page.getByRole("radio", { name: "Draußen" }).check();
+  await page.getByRole("button", { name: /Auswahl fortsetzen/ }).click();
+
+  await expect(page).toHaveURL(/\/entdecken\?.*ageBand=2_3/);
+  await expect(page.getByRole("radio", { name: "2–3 Jahre" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "30 Minuten" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Draußen" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Ausgeglichen" })).toHaveCount(2);
+  await expect(page.locator('input[name="childEnergy"]:checked')).toHaveCount(0);
+  await expect(page.locator('input[name="caregiverEnergy"]:checked')).toHaveCount(0);
+});
+
 test("returns an explicit safe no-match instead of relaxing hard gates", async ({ page }) => {
   await page.goto("/entdecken");
   await chooseMatchingContext(page, "10");

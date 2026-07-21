@@ -13,12 +13,13 @@ export function SiteShell({ children }: Readonly<{ children: ReactNode }>) {
       <header className="site-header">
         <div className="site-header__inner">
           <Link className="wordmark" href="/" aria-label="Miris Mikroabenteuer – Startseite">
-            Miris Mikroabenteuer
+            <span className="wordmark__main">Miris</span>
+            <span className="wordmark__sub">Mikroabenteuer</span>
           </Link>
           <nav aria-label="Hauptnavigation">
             <ul className="nav-list">
               <li>
-                <Link href="/entdecken">Idee finden</Link>
+                <Link href="/entdecken">Entdecken</Link>
               </li>
               <li>
                 <Link href="/bibliothek">Bibliothek</Link>
