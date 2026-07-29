@@ -1,6 +1,6 @@
 # ADR 0001: Vinext App Router for the Sites-only MVP
 
-Status: accepted for local implementation
+Status: accepted and used for Sites releases
 
 ## Context
 
@@ -12,4 +12,9 @@ Use a pinned Vinext App Router stack with standard Web APIs, no custom Cloudflar
 
 ## Consequences
 
-The repository can produce a local Vinext production build. A hosted Sites version still requires a separately authorized Sites project/source workflow, an opaque `project_id`, exact pushed commit provenance, and the currently callable packaging contract. This task does not create or deploy one.
+The repository produces a Vinext production build and is bound to the opaque
+Sites `project_id` in `.openai/hosting.json`. Each release still requires the
+full local verification matrix, an intentional Git commit, a push of that exact
+commit to the Sites source branch, a saved version and a separate private
+production deployment. Runtime secrets are configured in Sites and excluded
+from source archives and Git.

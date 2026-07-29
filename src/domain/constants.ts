@@ -2,6 +2,7 @@ export const SCHEMA_VERSION = "1.0.0" as const;
 
 export const AGE_BANDS = ["2_3", "4_6"] as const;
 export const AVAILABLE_MINUTES = [10, 20, 30, 45, 60, 90] as const;
+export const BUDGET_LIMITS_EUR = [0, 5, 15, 250] as const;
 export const SETTINGS = ["indoor", "outdoor", "either"] as const;
 export const ENERGY_LEVELS = ["low", "medium", "high"] as const;
 export const SAFETY_LEVELS = ["low", "medium", "elevated"] as const;
@@ -152,6 +153,16 @@ export const AVAILABLE_MINUTE_LABELS: Record<
   45: "45 Minuten",
   60: "60 Minuten",
   90: "90 Minuten"
+};
+
+export const BUDGET_LIMIT_LABELS: Record<
+  (typeof BUDGET_LIMITS_EUR)[number],
+  string
+> = {
+  0: "Kostenlos",
+  5: "Bis 5 €",
+  15: "Bis 15 €",
+  250: "Budget egal"
 };
 
 export const SETTING_LABELS: Record<(typeof SETTINGS)[number], string> = {

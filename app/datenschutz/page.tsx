@@ -38,16 +38,28 @@ export default function PrivacyPage() {
       </section>
 
       <section aria-labelledby="privacy-ai">
-        <h2 id="privacy-ai">Optionale AI-Anpassung</h2>
+        <h2 id="privacy-ai">Optionale Web-Inspiration</h2>
         <p>
-          Diese Funktion ist standardmäßig ausgeschaltet und in dieser Version
-          nur für lokale Development-/Test-Previews verfügbar. Dort wird sie erst
-          nach deiner ausdrücklichen Bestätigung aufgerufen. Unser Server prüft
-          dabei auch ausgewählte Ausschluss-IDs; diese werden nicht an OpenAI
-          weitergegeben. OpenAI erhält nur kuratierten Aktivitätsinhalt, grobes
-          Altersband, Zeit, Energie und Ortseinstellung – keine Namen, PLZ oder
-          genaue Position. Die Antwort wird nicht als Profil oder Verlauf in
-          dieser App gespeichert.
+          Sie startet erst nach deiner ausdrücklichen Bestätigung. OpenAI erhält
+          das grobe Altersband, einen Zeit- und Budgetwert, die Einstellung
+          „drinnen“, „draußen“ oder „egal“, beide Energielevel, gewählte Tags
+          und ausschließlich bereits sicherheitsgeprüfte redaktionelle
+          Vorlagen. Es werden keine Namen, PLZ, Adressen, Koordinaten oder
+          Freitexte übertragen.
+        </p>
+        <p>
+          Die Websuche ist auf ausgewählte Familien-, Bildungs-, Natur- und
+          Gesundheitsquellen begrenzt. Quellen werden am Ergebnis verlinkt.
+          OpenAI-Antworten werden mit <code>store: false</code> angefordert.
+          Erfolgreiche Ergebnisse können zur Begrenzung von Kosten und Anfragen
+          höchstens zehn Minuten im flüchtigen Arbeitsspeicher des Servers
+          wiederverwendet werden; sie landen nicht in einer Bibliothek,
+          Datenbank oder einem persönlichen Verlauf.
+        </p>
+        <p>
+          Für Missbrauchsschutz wird eine technische Anruferkennung sofort in
+          einen gekürzten Einwegwert umgewandelt und nur innerhalb des
+          flüchtigen Zeitfensters für Rate Limits verwendet.
         </p>
       </section>
     </main>

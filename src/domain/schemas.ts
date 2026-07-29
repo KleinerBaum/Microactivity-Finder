@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   AGE_BANDS,
   AVAILABLE_MINUTES,
+  BUDGET_LIMITS_EUR,
   CONSTRAINT_IDS,
   DEVELOPMENT_GOALS,
   EDITORIAL_STATUSES,
@@ -38,6 +39,14 @@ export const AvailableMinutesSchema = z.union(
     z.ZodLiteral<45>,
     z.ZodLiteral<60>,
     z.ZodLiteral<90>
+  ]
+);
+export const BudgetLimitSchema = z.union(
+  BUDGET_LIMITS_EUR.map((value) => z.literal(value)) as [
+    z.ZodLiteral<0>,
+    z.ZodLiteral<5>,
+    z.ZodLiteral<15>,
+    z.ZodLiteral<250>
   ]
 );
 export const SettingSchema = z.enum(SETTINGS);
@@ -179,7 +188,7 @@ export const RecommendationContextSchema = z
     setting: SettingSchema,
     childEnergy: EnergyLevelSchema,
     caregiverEnergy: EnergyLevelSchema,
-    maxBudgetEur: z.number().min(0).max(250).optional(),
+    maxBudgetEur: BudgetLimitSchema.optional(),
     themes: uniqueArray(ThemeIdSchema, 8).optional(),
     developmentGoals: uniqueArray(DevelopmentGoalSchema, 2).optional(),
     constraints: uniqueArray(ConstraintIdSchema, CONSTRAINT_IDS.length).optional(),
@@ -264,7 +273,7 @@ export const AIAdaptationRequestSchema = z
     ).nullable(),
     excludedMaterials: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length),
     excludedHazards: uniqueArray(HazardFlagSchema, HAZARD_FLAGS.length),
-    maxBudgetEur: z.number().min(0).max(250).nullable()
+    maxBudgetEur: BudgetLimitSchema.nullable()
   })
   .strict();
 
@@ -283,12 +292,128 @@ export const AdaptedPlanSchema = z
   })
   .strict();
 
+export const InspirationBlueprintProvenanceSchema = z
+  .object({
+    kind: z.literal("editorial_blueprint"),
+    collection: z.literal("microactivity-finder-v1"),
+    sourceId: nonEmptyText(120),
+    editorialStatus: z.literal("approved"),
+    reviewedAt: z.iso.datetime()
+  })
+  .strict();
+
+export const InspirationBlueprintSchema = z
+  .object({
+    ...ActivitySchema.shape,
+    provenance: InspirationBlueprintProvenanceSchema
+  })
+  .omit({ variants: true })
+  .strict()
+  .refine((activity) => activity.ageMinMonths <= activity.ageMaxMonths, {
+    message: "ageMinMonths must not exceed ageMaxMonths",
+    path: ["ageMaxMonths"]
+  });
+
+export const InspirationBlueprintsSchema = z
+  .array(InspirationBlueprintSchema)
+  .length(9)
+  .refine(
+    (activities) =>
+      new Set(activities.map((activity) => activity.id)).size === activities.length,
+    { message: "Inspiration blueprint IDs must be unique" }
+  );
+
+export const WebInspirationRequestSchema = z
+  .object({
+    ageBand: AgeBandSchema,
+    availableMinutes: AvailableMinutesSchema,
+    setting: SettingSchema,
+    childEnergy: EnergyLevelSchema,
+    caregiverEnergy: EnergyLevelSchema,
+    maxBudgetEur: BudgetLimitSchema,
+    themes: uniqueArray(ThemeIdSchema, 6),
+    constraints: uniqueArray(ConstraintIdSchema, CONSTRAINT_IDS.length)
+  })
+  .strict();
+
+export const WebInspirationModelItemSchema = z
+  .object({
+    blueprintId: nonEmptyText(120),
+    title: nonEmptyText(160),
+    summary: nonEmptyText(500),
+    // Keep the model-facing JSON Schema free of unsupported URI formats.
+    // Trusted HTTPS URL validation happens again at the server boundary.
+    sourceUrls: uniqueArray(nonEmptyText(2_048), 2).min(1)
+  })
+  .strict();
+
+export const WebInspirationModelOutputSchema = z
+  .object({
+    inspirations: z
+      .array(WebInspirationModelItemSchema)
+      .length(3)
+      .refine(
+        (items) =>
+          new Set(items.map((item) => item.blueprintId)).size === items.length,
+        { message: "Blueprint IDs must be unique" }
+      )
+  })
+  .strict();
+
+export const WebSourceSchema = z
+  .object({
+    url: z.url().max(2_048),
+    label: nonEmptyText(160)
+  })
+  .strict();
+
+export const WebInspirationItemSchema = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    blueprintId: nonEmptyText(120),
+    title: nonEmptyText(160),
+    teaser: nonEmptyText(500),
+    ageMinMonths: z.number().int().min(24).max(72),
+    ageMaxMonths: z.number().int().min(24).max(72),
+    durationMinutes: z.number().int().min(1).max(180),
+    prepMinutes: z.number().int().min(0).max(120),
+    setting: SettingSchema,
+    estimatedCostEur: z.number().min(0).max(250),
+    materialsRequired: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length),
+    steps: z.array(ActivityStepSchema).min(1).max(12),
+    parentPrompts: z.array(ParentPromptSchema).min(1).max(10),
+    safety: ActivitySafetySchema,
+    fitReasons: z.array(nonEmptyText(200)).min(1).max(6),
+    sources: z.array(WebSourceSchema).min(1).max(2),
+    generatedBy: z.literal("ai_web_grounded"),
+    model: nonEmptyText(120)
+  })
+  .strict()
+  .refine((activity) => activity.ageMinMonths <= activity.ageMaxMonths, {
+    message: "ageMinMonths must not exceed ageMaxMonths",
+    path: ["ageMaxMonths"]
+  });
+
+export const WebInspirationResultSchema = z.discriminatedUnion("status", [
+  z
+    .object({
+      status: z.literal("generated"),
+      items: z.array(WebInspirationItemSchema).length(3)
+    })
+    .strict(),
+  z.object({ status: z.literal("disabled") }).strict(),
+  z.object({ status: z.literal("no_safe_match") }).strict(),
+  z.object({ status: z.literal("rate_limited") }).strict(),
+  z.object({ status: z.literal("unavailable") }).strict()
+]);
+
 export const activitySchema = ActivitySchema;
 export const recommendationContextSchema = RecommendationContextSchema;
 export const recommendationOutcomeSchema = RecommendationOutcomeSchema;
 
 export type AgeBand = z.infer<typeof AgeBandSchema>;
 export type AvailableMinutes = z.infer<typeof AvailableMinutesSchema>;
+export type BudgetLimit = z.infer<typeof BudgetLimitSchema>;
 export type Setting = z.infer<typeof SettingSchema>;
 export type EnergyLevel = z.infer<typeof EnergyLevelSchema>;
 export type DevelopmentGoalId = z.infer<typeof DevelopmentGoalSchema>;
@@ -311,3 +436,10 @@ export type RecommendationOutcome = z.infer<typeof RecommendationOutcomeSchema>;
 export type SuggestedAdjustment = z.infer<typeof SuggestedAdjustmentSchema>;
 export type AIAdaptationRequest = z.infer<typeof AIAdaptationRequestSchema>;
 export type AdaptedPlan = z.infer<typeof AdaptedPlanSchema>;
+export type InspirationBlueprint = z.infer<typeof InspirationBlueprintSchema>;
+export type WebInspirationRequest = z.infer<typeof WebInspirationRequestSchema>;
+export type WebInspirationModelOutput = z.infer<
+  typeof WebInspirationModelOutputSchema
+>;
+export type WebInspirationItem = z.infer<typeof WebInspirationItemSchema>;
+export type WebInspirationResult = z.infer<typeof WebInspirationResultSchema>;

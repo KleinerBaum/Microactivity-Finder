@@ -17,6 +17,7 @@ import {
 } from "@/src/domain";
 import { ActivityMetadata } from "./activity-metadata";
 import { FavoriteButton } from "./favorite-button";
+import { WebInspirationPanel } from "./web-inspiration-panel";
 
 export function RecommendationResults() {
   const searchParams = useSearchParams();
@@ -50,29 +51,32 @@ export function RecommendationResults() {
       ? buildAdjustmentHref(searchParams, adjustment.field, adjustment.value)
       : null;
     return (
-      <section className="empty-state-card" aria-labelledby="no-match-title">
-        <p className="eyebrow">Sicherheit vor Auswahl</p>
-        <h1 id="no-match-title" ref={headingRef} tabIndex={-1}>
-          Gerade passt keine geprüfte Idee zu allen Angaben.
-        </h1>
-        <p>
-          Wir lockern Alter, Sicherheit oder Ausschlüsse nicht automatisch. Du
-          entscheidest selbst, ob du eine nicht sicherheitskritische Angabe ändern möchtest.
-        </p>
-        <div className="button-row">
-          {adjustment && adjustmentHref ? (
-            <Link className="button button--primary" href={adjustmentHref}>
-              {adjustmentButtonLabel(adjustment.field, adjustment.value)}
+      <>
+        <section className="empty-state-card" aria-labelledby="no-match-title">
+          <p className="eyebrow">Sicherheit vor Auswahl</p>
+          <h1 id="no-match-title" ref={headingRef} tabIndex={-1}>
+            Gerade passt keine geprüfte Idee aus der Bibliothek zu allen Angaben.
+          </h1>
+          <p>
+            Wir lockern Alter, Sicherheit oder Ausschlüsse nicht automatisch. Du
+            entscheidest selbst, ob du eine nicht sicherheitskritische Angabe ändern möchtest.
+          </p>
+          <div className="button-row">
+            {adjustment && adjustmentHref ? (
+              <Link className="button button--primary" href={adjustmentHref}>
+                {adjustmentButtonLabel(adjustment.field, adjustment.value)}
+              </Link>
+            ) : null}
+            <Link className="button button--secondary" href={`/entdecken?${searchParams.toString()}`}>
+              Andere Angaben ändern
             </Link>
-          ) : null}
-          <Link className="button button--secondary" href={`/entdecken?${searchParams.toString()}`}>
-            Andere Angaben ändern
-          </Link>
-        </div>
-        <p className="sr-only" role="status" aria-live="polite">
-          Keine sichere Übereinstimmung gefunden.
-        </p>
-      </section>
+          </div>
+          <p className="sr-only" role="status" aria-live="polite">
+            Keine sichere Übereinstimmung gefunden.
+          </p>
+        </section>
+        <WebInspirationPanel context={parsedContext.data} />
+      </>
     );
   }
 
@@ -114,6 +118,7 @@ export function RecommendationResults() {
           />
         ))}
       </section>
+      <WebInspirationPanel context={parsedContext.data} />
     </>
   );
 }
@@ -162,6 +167,7 @@ function RecommendationCard({
 }
 
 function parseContext(searchParams: URLSearchParams | ReadonlyURLSearchParamsLike) {
+  const budgetValue = searchParams.get("maxBudgetEur");
   const rawContext = {
     schemaVersion: "1.0.0",
     ageBand: searchParams.get("ageBand"),
@@ -169,6 +175,8 @@ function parseContext(searchParams: URLSearchParams | ReadonlyURLSearchParamsLik
     setting: searchParams.get("setting"),
     childEnergy: searchParams.get("childEnergy"),
     caregiverEnergy: searchParams.get("caregiverEnergy"),
+    ...(budgetValue === null ? {} : { maxBudgetEur: Number(budgetValue) }),
+    themes: searchParams.getAll("themes"),
     constraints: searchParams.getAll("constraints"),
     seed: searchParams.get("seed") || new Date().toLocaleDateString("sv-SE"),
   } satisfies Record<string, unknown>;

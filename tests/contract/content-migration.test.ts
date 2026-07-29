@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import deferredData from "@/src/data/activity-library.deferred.json";
 import migrationReport from "@/src/data/content-migration-report.json";
-import { ACTIVITIES, APPROVED_ACTIVITIES } from "@/src/domain";
+import {
+  ACTIVITIES,
+  APPROVED_ACTIVITIES,
+  INSPIRATION_BLUEPRINTS
+} from "@/src/domain";
 import { auditContent } from "@/scripts/audit-content";
 
 const EXPECTED_SOURCE_IDS = [
@@ -75,6 +79,17 @@ describe("pinned content migration contract", () => {
     expect(
       deferredData.activities.every(
         (deferred) => !ACTIVITIES.some((activity) => activity.id === deferred.id)
+      )
+    ).toBe(true);
+  });
+
+  it("keeps web-inspiration blueprints separate from the migrated library", () => {
+    expect(INSPIRATION_BLUEPRINTS).toHaveLength(9);
+    expect(
+      INSPIRATION_BLUEPRINTS.every(
+        (blueprint) =>
+          blueprint.provenance.kind === "editorial_blueprint" &&
+          !ACTIVITIES.some((activity) => activity.id === blueprint.id)
       )
     ).toBe(true);
   });

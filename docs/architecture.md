@@ -10,9 +10,9 @@ Die im Repository fixierte Toolchain ist:
 |---|---:|---|
 | Node.js | `>=24.18.0` | lokale Build-Runtime |
 | Vinext | `1.0.0-beta.2` | App Router und Sites-kompatibler Build-Pfad |
-| React / React DOM | `19.2.7` | UI und Rendering |
+| React / React DOM | `19.2.8` | UI und Rendering |
 | Vite | `8.1.5` | Bundler unter Vinext |
-| TypeScript | `7.0.2` | strict Domain- und UI-Typen |
+| TypeScript | `6.0.3` | strict Domain- und UI-Typen |
 | Zod | `4.4.3` | Runtime-Schemas als Source of Truth |
 | OpenAI SDK | `6.48.0` | optionaler serverseitiger AI-Pfad |
 
@@ -39,13 +39,17 @@ Versioned Content
   provenance + editorial status
 
 Optional explicit action only
-Browser -> server route -> allowlisted AI DTO -> OpenAI
-                       <- schema + safety validation <-
+Browser -> /api/inspire -> finite context + eligible blueprint IDs -> OpenAI web_search
+                      <- structured wording + sources <-
+                      <- immutable editorial age, steps and safety reattached <-
 ```
 
 ### Browser
 
-Der häufigste Flow benötigt keine Texteingabe: grobes Altersband, Zeit, Setting, Kinderenergie, Caregiver Energy und wenige optionale Constraints. Die UI zeigt bis zu drei erklärte Empfehlungen, Activity mode, vier Plan-B-Varianten, sichtbare Safety, lokales Feedback und ICS.
+Der häufigste Flow benötigt keine Texteingabe: grobes Altersband, Zeit, Setting,
+Budget, Kinderenergie, Caregiver Energy, optionale Themes und wenige feste
+Constraints. Die UI zeigt bis zu drei erklärte Empfehlungen, Activity mode,
+vier Plan-B-Varianten, sichtbare Safety, lokales Feedback und ICS.
 
 Es gibt keine essential sidebar. Der responsive Vertrag wird bei 360, 768 und 1440 CSS-Pixeln geprüft; Touch Targets sind mindestens 44 × 44 Pixel groß.
 
@@ -66,11 +70,31 @@ Der Katalog ist ein statisches, schema-validiertes Artefakt. Jeder Eintrag träg
 
 ### Server Boundary
 
-Der kuratierte Kern benötigt keine Server Action. Nur Secrets, Moderation, externe APIs und eine später ausdrücklich aktivierte AI adaptation dürfen serverseitig laufen.
+Der kuratierte Kern benötigt keine Server Action. Nur Secrets, Moderation und
+der ausdrücklich ausgelöste Webpfad laufen serverseitig.
 
-Der AI-Pfad ist durch `ENABLE_AI_ADAPTATION=false` geschlossen und kann in dieser Version nur bei `NODE_ENV=development|test` geöffnet werden. Auch mit vorhandenem API key erfolgt kein Request ohne explizite Nutzeraktion. Der interne Route Request enthält nur Activity ID, grobe Context-Felder und canonical Ausschluss-IDs, nie Namen, PLZ, exact location, Birthdate oder Child Profile. Die Route rekonstruiert daraus den canonical Recommendation Context und prüft sämtliche Hard Gates erneut, bevor Moderation oder Model aufgerufen werden. Der noch kleinere Provider DTO enthält nur kuratierten Activity Content und grobe Alters-/Zeit-/Energie-/Setting-Felder; Ausschluss-IDs werden nicht an OpenAI weitergegeben. Same-origin-, JSON- und 4-KiB-Body-Gates wirken ebenfalls vor dem Handler. Input und Output werden moderiert; Zod, PII- und Domain-Validatoren verhindern neue Alters-, Aufsichts-, Hazard-, Material- oder Ortsbehauptungen. Steps, Parent Prompts, Varianten und Safety werden ausschließlich aus dem kuratierten Plan wieder angehängt; jeder Fehler fällt auf diesen Plan zurück.
+`/api/inspire` akzeptiert ausschließlich einen Same-origin-JSON-Request bis
+4 KiB. Sein striktes Zod-DTO enthält nur endliche grobe Auswahlwerte; Freitext
+und zusätzliche Felder werden abgewiesen. Die Runtime baut daraus den canonical
+Recommendation Context und hard-gatet neun separate, redaktionell geprüfte
+Blueprints. Erst wenn mindestens drei passen, erhält OpenAI die groben Werte
+sowie IDs, Titel, Teaser, Themes und Schritte der erlaubten Vorlagen.
 
-Rate Limits, Concurrency, Idempotency und Response Cache sind bounded, aber process-local und resetten bei Cold Starts. Das ist ein lokaler Abuse Guard, kein globales Production-Budget über mehrere Worker. Die Runtime deaktiviert AI deshalb in Production unabhängig vom Flag. Eine Production-Freischaltung darf erst mit einem getesteten durable/shared Primitive und wiederholtem Security Review implementiert werden.
+Die Responses API nutzt `web_search` mit erlaubter Domainliste,
+`tool_choice: required`, maximal drei Tool Calls, `store: false` und
+strukturierte Ausgabe. Das Model darf exakt drei IDs, Titel, Kurztexte und
+Quellen zurückgeben. Quellen müssen aus dem tatsächlichen Web-Tool-Aufruf
+stammen und auf einer erlaubten HTTPS-Domain liegen. Output-Moderation,
+PII-/Domain-Validatoren und das öffentliche Result-Schema wirken vor der
+Antwort. Alter, Dauer, Setting, Kosten, Materialien, Schritte, Parent Prompts,
+Aufsicht, Hazards, Mitigations und Stop Conditions werden ausschließlich aus
+den Blueprints serverseitig wieder angehängt.
+
+Rate Limits, Concurrency, In-flight-Deduplizierung und Response Cache sind
+bounded, aber process-local und resetten bei Cold Starts. Das ist ein
+Abuse-/Kostenschutz pro Runtime-Instanz, kein globales Production-Budget über
+mehrere Worker. Die ältere Detailseiten-Adaptation bleibt davon getrennt und
+in Production deaktiviert.
 
 ## Local- und Offline-Verhalten
 
@@ -83,7 +107,10 @@ Der Kernpfad ist network-independent, sobald App-Assets und Katalog verfügbar s
 - Completion Feedback nur im aktuellen UI-/Session-State
 - clientseitiger ICS-Download
 
-`ENABLE_AI_ADAPTATION`, `ENABLE_WEATHER` und `ENABLE_LIVE_EVENTS` sind standardmäßig `false`. Tests müssen im deaktivierten Modus null externe Requests nachweisen.
+`ENABLE_AI_ADAPTATION`, `ENABLE_WEATHER` und `ENABLE_LIVE_EVENTS` sind
+standardmäßig `false`. Web-Inspiration erfolgt nur nach einem eigenen Button
+und nur mit serverseitigem Key. Tests weisen für den gesamten kuratierten Flow
+null API- oder externe Requests nach.
 
 „Offline-first“ ist kein Versprechen eines installierbaren PWA- oder Service-Worker-Caches. Ohne separat implementierten und getesteten Cache benötigt der Browser für den initialen Seiten- und Asset-Load weiterhin die lokale oder gehostete App.
 
@@ -93,31 +120,35 @@ Der Kernpfad ist network-independent, sobald App-Assets und Katalog verfügbar s
 - Favorites/recent Activity IDs: ausschließlich Browser Storage, maximal 100 IDs je Liste.
 - Completion Feedback: ephemer; keine persistente Speicherung im aktuellen MVP.
 - ICS: lokal erzeugter Download; keine serverseitige Kopie.
+- Web-Inspiration: erfolgreicher Output höchstens zehn Minuten in einem
+  flüchtigen, begrenzten In-process-Cache; keine Datenbank oder Bibliothek.
+- Abuse Guard: gekürzter Hash eines technischen Caller Buckets höchstens im
+  zehnminütigen In-process-Zeitfenster.
 - D1/R2: `null`, nicht Teil des MVP.
 - Accounts/Profile: nicht Teil des MVP.
 
-## Sites-Vertrag und aktueller Status
+## Sites-Vertrag
 
-`.openai/hosting.json` enthält derzeit nur:
+`.openai/hosting.json` enthält die von Sites gelieferte opake `project_id`:
 
 ```json
 {
+  "project_id": "<opaque Sites project id>",
   "d1": null,
   "r2": null
 }
 ```
 
-Die `project_id` fehlt absichtlich. Sie ist opak und darf ausschließlich von einer später ausdrücklich autorisierten Sites-Provisionierung übernommen werden.
+IDs, Repository-Credentials, Version IDs und Deployment IDs werden unverändert
+aus Sites-Antworten übernommen und nie hergeleitet. D1 und R2 bleiben
+deaktiviert.
 
-Aktueller Status:
-
-- kein Sites project
-- kein Sites source repository
-- kein Push an ein Sites Remote
-- keine gespeicherte Sites version
-- kein Deployment und keine Access-Änderung
-
-Die öffentliche Sites-Dokumentation veröffentlicht kein vollständiges Starter-Manifest oder Tar-Layout. Der Connector akzeptiert OpenNext- oder Vinext-Entrypoints, verlangt für eine gespeicherte Version jedoch einen exakt zum gepushten Commit passenden Build. Deshalb wird kein Artifact-Layout geraten und `vinext deploy` nicht verwendet. Ein späterer Hosting-Schritt muss den dann aktuellen Sites-Vertrag erneut prüfen, eine Version zunächst nur speichern und ein Production Deployment separat autorisieren.
+Eine Release-Version wird erst nach vollständiger lokaler Validierung
+gespeichert. Der Quellstand wird als eigener Commit an das gebundene
+Sites-Repository gepusht; `commit_sha` bezeichnet exakt diesen Stand. Danach
+wird die Version gespeichert und ausschließlich über den privaten,
+owner-only-geprüften Deployment-Pfad veröffentlicht. Secrets liegen nur in der
+Sites Runtime-Konfiguration und nie in Git oder `.openai/hosting.json`.
 
 ## Nicht-Ziele des MVP
 

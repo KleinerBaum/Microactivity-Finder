@@ -19,7 +19,7 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
       <p className="eyebrow">Idee für jetzt</p>
       <h1>Was passt gerade zu euch?</h1>
       <p className="lede">
-        Fünf kurze Angaben. Namen oder genaue Ortsdaten brauchen wir nicht.
+        Sechs kurze Auswahlen. Namen oder genaue Ortsdaten brauchen wir nicht.
       </p>
       <ContextForm initialQuery={query.toString()} />
     </main>

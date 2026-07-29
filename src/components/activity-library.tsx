@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { APPROVED_ACTIVITIES, type Activity } from "@/src/domain";
+import { APPROVED_ACTIVITIES, THEME_LABELS, type Activity } from "@/src/domain";
 import { ActivityMetadata } from "./activity-metadata";
 import { FavoriteButton } from "./favorite-button";
 
@@ -97,7 +97,9 @@ export function ActivityLibrary() {
 
       {results.length > 0 ? (
         <section className="activity-grid" aria-label="Aktivitäten">
-          {results.map((activity) => <LibraryCard key={activity.id} activity={activity} />)}
+          {results.map((activity, index) => (
+            <LibraryCard key={activity.id} activity={activity} index={index} />
+          ))}
         </section>
       ) : (
         <section className="empty-state-card" aria-labelledby="library-empty-title">
@@ -119,9 +121,15 @@ export function ActivityLibrary() {
   );
 }
 
-function LibraryCard({ activity }: { activity: Activity }) {
+function LibraryCard({ activity, index }: { activity: Activity; index: number }) {
+  const primaryTheme = activity.themes[0]!;
   return (
-    <article className="activity-card">
+    <article className="activity-card library-card" data-theme={primaryTheme}>
+      <div className="library-card__visual" aria-hidden="true">
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <i />
+      </div>
+      <p className="library-card__theme">{THEME_LABELS[primaryTheme]}</p>
       <h2>{activity.title}</h2>
       <p>{activity.teaser}</p>
       <ActivityMetadata activity={activity} />

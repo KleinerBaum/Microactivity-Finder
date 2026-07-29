@@ -162,6 +162,7 @@ export function ActivityExperience({
             <button
               className="button button--primary"
               type="button"
+              disabled={!hydrated}
               onClick={() => {
                 setPhase("playing");
                 setAnnouncement("Aktivität gestartet. Schritt 1 ist geöffnet.");
@@ -418,6 +419,7 @@ function defaultLocalDateTime(): string {
 function parseRecommendationContext(
   searchParams: Pick<URLSearchParams, "get" | "getAll">,
 ): RecommendationContext | null {
+  const budgetValue = searchParams.get("maxBudgetEur");
   const parsed = recommendationContextSchema.safeParse({
     schemaVersion: "1.0.0",
     ageBand: searchParams.get("ageBand"),
@@ -425,6 +427,8 @@ function parseRecommendationContext(
     setting: searchParams.get("setting"),
     childEnergy: searchParams.get("childEnergy"),
     caregiverEnergy: searchParams.get("caregiverEnergy"),
+    ...(budgetValue === null ? {} : { maxBudgetEur: Number(budgetValue) }),
+    themes: searchParams.getAll("themes"),
     constraints: searchParams.getAll("constraints"),
     seed: searchParams.get("seed") || "activity-session",
   });

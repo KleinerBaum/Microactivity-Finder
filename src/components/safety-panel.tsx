@@ -4,6 +4,7 @@ import { HAZARD_LABELS, SUPERVISION_LABELS } from "@/src/domain";
 type SafetyPanelProps = {
   safety: Activity["safety"];
   headingLevel?: 2 | 3;
+  headingId?: string;
 };
 
 const LEVEL_LABELS: Record<Activity["safety"]["level"], string> = {
@@ -12,14 +13,18 @@ const LEVEL_LABELS: Record<Activity["safety"]["level"], string> = {
   elevated: "Durchgehend aktive Aufsicht erforderlich",
 };
 
-export function SafetyPanel({ safety, headingLevel = 2 }: SafetyPanelProps) {
+export function SafetyPanel({
+  safety,
+  headingLevel = 2,
+  headingId = "safety-panel-title",
+}: SafetyPanelProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const needsActiveSupervision = safety.level !== "low";
 
   return (
-    <section className="safety-panel" aria-labelledby="safety-panel-title">
+    <section className="safety-panel" aria-labelledby={headingId}>
       <span className="safety-panel__label">Sicherheit – {LEVEL_LABELS[safety.level]}</span>
-      <Heading id="safety-panel-title">Wichtig für die Sicherheit</Heading>
+      <Heading id={headingId}>Wichtig für die Sicherheit</Heading>
       {needsActiveSupervision ? (
         <p className="supervision-banner">
           Bleib während der gesamten Aktivität aktiv dabei: {SUPERVISION_LABELS[safety.supervision]}.

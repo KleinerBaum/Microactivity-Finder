@@ -64,7 +64,11 @@ Im Activity mode bleiben Supervision und Stop Conditions erreichbar und bei erh�
 
 ## AI Boundary
 
-Das Model ist weder Recommender noch Safety-Autorität. Es darf nach explizitem Opt-in nur Sprache, Reihenfolge und erlaubte Varianten einer bereits freigegebenen Activity anpassen.
+Das Model ist weder Hard-Gate- noch Safety-Autorität. Die optionale Websuche
+darf nach explizitem Opt-in nur drei bereits geeignete redaktionelle Blueprints
+auswählen sowie Titel, Kurztext und echte Quellen ergänzen. Die separate lokale
+Detailseiten-Adaptation darf nur Sprache und eine bereits freigegebene Variante
+einer Activity anpassen.
 
 Unveränderlich sind:
 
@@ -75,7 +79,12 @@ Unveränderlich sind:
 - Mitigations
 - Stop Conditions
 
-Jede AI-Antwort wird strukturell validiert und feldweise mit dem kuratierten Safety-Kern verglichen. Fehlende, gelockerte oder widersprüchliche Safety führt zum vollständigen Fallback auf den kuratierten Plan.
+Ebenfalls unverändert bleiben Materialien, Schritte und Parent Prompts. Jede
+Web-Antwort wird strukturell validiert, moderiert und anschließend ausschließlich
+mit Protected Fields aus dem redaktionellen Blueprint vervollständigt. Unsichere
+Wortwahl fällt auf den redaktionellen Titel und Teaser zurück; ungültige IDs,
+fehlende vertrauenswürdige Quellen oder technische Fehler liefern kein
+generiertes Ergebnis.
 
 ## Stop- und Incident-Verhalten
 

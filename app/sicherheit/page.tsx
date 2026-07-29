@@ -34,6 +34,17 @@ export default function SafetyPage() {
           Zeit, Ausschlüsse und strukturierte Gefahren werden nicht automatisch gelockert.
         </p>
       </section>
+
+      <section aria-labelledby="safety-web">
+        <h2 id="safety-web">Web-Inspiration mit festen Grenzen</h2>
+        <p>
+          Auch bei der optionalen Websuche prüft die App zuerst alle harten
+          Grenzen. Das Sprachmodell darf nur drei geeignete redaktionelle
+          Vorlagen auswählen sowie Titel, Kurztext und Quellen ergänzen. Alter,
+          Dauer, Materialien, Schritte, Aufsicht, Gefahren, Schutzmaßnahmen und
+          Stoppsignale kommen unverändert aus der geprüften Vorlage.
+        </p>
+      </section>
     </main>
   );
 }

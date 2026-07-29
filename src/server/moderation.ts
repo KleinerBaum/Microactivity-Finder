@@ -1,7 +1,11 @@
 import OpenAI from "openai";
 
 import { MATERIAL_LABELS } from "@/src/domain/constants";
-import type { Activity, AIAdaptationRequest } from "@/src/domain/schemas";
+import type {
+  Activity,
+  AIAdaptationRequest,
+  InspirationBlueprint
+} from "@/src/domain/schemas";
 
 const MODERATION_MODEL = "omni-moderation-latest";
 
@@ -175,7 +179,7 @@ export type DomainWordingValidation =
  * claim is rejected instead of being reconciled heuristically.
  */
 export function validateModelWording(args: {
-  activity: Activity;
+  activity: Activity | InspirationBlueprint;
   wording: { title: string; summary: string };
   selectedPlan: string[];
 }): DomainWordingValidation {

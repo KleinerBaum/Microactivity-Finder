@@ -11,6 +11,7 @@ export async function chooseMatchingContext(page: Page, minutes = "90") {
   await clickChoice(page, "ageBand-4_6");
   await clickChoice(page, `availableMinutes-${minutes}`);
   await clickChoice(page, "setting-outdoor");
+  await clickChoice(page, "maxBudgetEur-0");
   await clickChoice(page, "childEnergy-low");
   await clickChoice(page, "caregiverEnergy-low");
 }

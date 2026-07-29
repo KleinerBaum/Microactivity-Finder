@@ -4,15 +4,20 @@ Eine ruhige, mobile-first Webapp für erwachsene Eltern und Erziehungsberechtigt
 
 > **Ein kleiner gemeinsamer Moment. Passend zu eurem Jetzt.**
 
-Aus einem kurzen Kontext entstehen deterministisch bis zu drei altersgerechte, redaktionell freigegebene Aktivitätsideen. Der kuratierte Kern benötigt weder einen OpenAI API key noch einen externen Service. Die Oberfläche und alle Inhalte des MVP sind Deutsch (`de-DE`).
+Aus einem kurzen Kontext entstehen deterministisch bis zu drei altersgerechte,
+redaktionell freigegebene Aktivitätsideen. Der kuratierte Kern benötigt weder
+einen OpenAI API key noch einen externen Service. Auf ausdrücklichen Klick kann
+OpenAI zusätzlich drei quellenbasierte Web-Impulse aus neun sicherheitsgeprüften
+redaktionellen Vorlagen auswählen. Die Oberfläche und alle Inhalte sind Deutsch
+(`de-DE`).
 
 ## Status
 
 - Lokale Neuimplementierung im Zielrepository `KleinerBaum/Microactivity-Finder`.
 - Die GitHub-Integration meldete das Repository zu Beginn als öffentlich; die Sichtbarkeit wurde in diesem Auftrag nicht verändert.
-- Vinext-Projekt mit lokalem Sites-kompatiblem Build-Pfad, aber **nicht deployed**.
-- Es existiert **kein Sites project, kein Sites source repository und keine gespeicherte oder veröffentlichte Sites version**.
-- `.openai/hosting.json` enthält deshalb keine erfundene `project_id`; D1 und R2 sind deaktiviert.
+- Vinext-Projekt mit Sites-kompatiblem Build-Pfad.
+- Die aktuelle Sites-Projekt-ID wird nach der ersten Veröffentlichung in
+  `.openai/hosting.json` festgehalten; D1 und R2 bleiben deaktiviert.
 - Der öffentliche Streamlit-Vorgänger ist nur eine read-only Quelle am fixierten Commit `c56c8deb4ff152e606f62923403c6cd38082f6ab`.
 
 ## Produktgrenzen
@@ -22,7 +27,10 @@ Aus einem kurzen Kontext entstehen deterministisch bis zu drei altersgerechte, r
 - Hard Gates für Alter, Zeit, Setting, Accessibility, Ausschlüsse, Editorial Status und Safety werden nie gelockert.
 - Wenn keine sichere Idee passt, zeigt die App `NO_SAFE_MATCH` statt auf ungefilterte Inhalte zurückzufallen.
 - Keine Accounts, Uploads, D1/R2, OAuth, Live-Events, Weather API oder Third-party Analytics im MVP.
-- AI adaptation ist optional, server-only und in dieser Version ausschließlich für lokale Development-/Test-Previews verfügbar. Sie darf kuratierte Safety-Daten nicht ändern.
+- Die optionale Web-Inspiration ist server-only, startet nur nach Zustimmung und
+  darf ausschließlich Titel, Kurztext, Vorlagenauswahl und Quellen beeinflussen.
+- AI adaptation auf der Aktivitätsdetailseite bleibt ein lokaler
+  Development-/Test-Preview und ist in Production code-seitig deaktiviert.
 
 ## Voraussetzungen
 
@@ -65,9 +73,12 @@ npm run start
 | `ENABLE_AI_ADAPTATION` | `false` | Schaltet den experimentellen AI-Pfad nur in `development`/`test` frei; Production bleibt code-seitig geschlossen |
 | `ENABLE_WEATHER` | `false` | Reserviert; Weather ist im MVP deaktiviert |
 | `ENABLE_LIVE_EVENTS` | `false` | Reserviert; Live-Events sind im MVP deaktiviert |
-| `OPENAI_API_KEY` | leer | Server-only; nur für ausdrücklich aktivierte AI adaptation |
+| `ENABLE_WEB_INSPIRATION` | `true` | Erlaubt den zustimmungspflichtigen Web-Impuls; ohne server-only Key bleibt er deaktiviert |
+| `OPENAI_API_KEY` | leer | Server-only; für Web-Inspiration und ausdrücklich aktivierte lokale AI adaptation |
 | `OPENAI_MODEL_ACTIVITY` | `gpt-5.6-terra` | Konfigurierbares Model; vor Aktivierung erneut gegen aktuelle Docs prüfen |
 | `OPENAI_REQUEST_TIMEOUT_MS` | `15000` | Timeout für den optionalen Model Request |
+| `OPENAI_MODEL_INSPIRATION` | `gpt-5.6-terra` | Model für strukturierte Auswahl und Websuche |
+| `OPENAI_WEB_SEARCH_TIMEOUT_MS` | `30000` | Websuche-Timeout, serverseitig auf höchstens 45 Sekunden begrenzt |
 
 Reale Werte gehören ausschließlich in ignorierte lokale Dateien oder später in die Sites Runtime-Konfiguration. Niemals Secrets in Prompts, Client-Bundles, Logs, Fixtures oder `.openai/hosting.json` eintragen.
 
@@ -106,15 +117,21 @@ npm run check
 - Zod-Schemas und canonical constants sind die einzige Quelle für Domain Contracts.
 - Der kuratierte Katalog ist ein versioniertes statisches Artefakt mit Provenance und Editorial Status.
 - Recommendation ist eine pure, deterministische Funktion; identischer Context plus Seed ergibt dieselbe Reihenfolge.
+- Der optionale Webpfad hard-gatet neun separate redaktionelle Blueprints vor
+  jedem Model Call. OpenAI wählt exakt drei IDs und formuliert nur Titel und
+  Kurztext; die Runtime hängt Schritte, Alter, Materialien und Safety
+  unverändert serverseitig wieder an.
+- Die Responses API nutzt `store: false`, eine erlaubte Domainliste,
+  `tool_choice: required`, strukturierte Ausgabe, sichtbare Quellen und
+  serverseitige Moderation.
 - Session Context und Completion Feedback bleiben ephemer. Favorites und zuletzt geöffnete Activity IDs bleiben lokal im Browser. ICS wird clientseitig erzeugt.
 - Secrets, Moderation und optionale Model Calls bleiben serverseitig.
 
-Der aktuelle AI-Limiter ist bewusst bounded, aber nur process-local. Er schützt
-lokale Previews, ist in einer horizontal skalierten Production Runtime jedoch
-kein globales Budget. Deshalb erzwingt die Runtime zusätzlich
-`NODE_ENV=development|test`; in Production bleibt AI auch mit Feature Flag und
-API key deaktiviert. Eine spätere Freischaltung braucht einen
-hosting-spezifischen durable Rate-Limit- und Concurrency-Review.
+Der aktuelle Web-Limiter ist bewusst bounded und process-local: maximal fünf
+Anfragen pro Anruferfenster, 40 global pro Prozess, zwei parallele Requests und
+ein flüchtiger Zehn-Minuten-Cache. Er ist kein globales Budget über mehrere
+Runtime-Instanzen. Die Detailseiten-Adaptation bleibt deshalb separat und in
+Production deaktiviert.
 
 Der Kern ist „offline-first“ im Sinn von **keiner notwendigen externen API-Verbindung**. Eine garantierte Nutzung ohne initial geladene App-Assets ist nicht zugesagt; dafür wäre ein separat getesteter Service Worker/PWA-Cache erforderlich.
 

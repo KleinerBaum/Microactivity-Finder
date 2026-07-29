@@ -13,10 +13,14 @@ export function SiteShell({ children }: Readonly<{ children: ReactNode }>) {
       <header className="site-header">
         <div className="site-header__inner">
           <Link className="wordmark" href="/" aria-label="Miris Mikroabenteuer – Startseite">
-            Miris Mikroabenteuer
+            <span className="wordmark__mark" aria-hidden="true">m</span>
+            <span>Miris Mikroabenteuer</span>
           </Link>
           <nav aria-label="Hauptnavigation">
             <ul className="nav-list">
+              <li>
+                <Link href="/">Start</Link>
+              </li>
               <li>
                 <Link href="/entdecken">Idee finden</Link>
               </li>
@@ -31,8 +35,8 @@ export function SiteShell({ children }: Readonly<{ children: ReactNode }>) {
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div>
-            <p className="site-footer__title">Für Erwachsene. Für gemeinsame Momente.</p>
-            <p className="small-copy">Deutschsprachiger MVP für Aktivitäten mit Kindern von 2 bis 6 Jahren.</p>
+            <p className="site-footer__title">Kleine Zeit. Große Verbindung.</p>
+            <p className="small-copy">Für Eltern und andere erwachsene Bezugspersonen mit Kindern von 2 bis 6 Jahren.</p>
           </div>
           <nav aria-label="Weitere Informationen">
             <ul className="footer-links">

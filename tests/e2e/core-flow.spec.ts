@@ -4,7 +4,7 @@ import { assertNoPageOverflow, chooseMatchingContext, waitForApp } from "./helpe
 test("completes the curated core flow at the configured viewport", async ({ page }) => {
   await page.goto("/");
   await waitForApp(page);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("gemeinsamer Moment");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Mehr zusammen erleben");
   await assertNoPageOverflow(page);
 
   await page.getByRole("link", { name: "Idee für jetzt" }).click();

@@ -31,6 +31,8 @@ test("the common path works with keyboard controls", async ({ page }) => {
   await page.keyboard.press("Space");
   await page.getByLabel("Draußen", { exact: true }).focus();
   await page.keyboard.press("Space");
+  await page.getByLabel("Kostenlos", { exact: true }).focus();
+  await page.keyboard.press("Space");
   await page.getByRole("group", { name: "Wie viel Energie hat das Kind gerade?" })
     .getByLabel("Ruhig", { exact: true })
     .focus();

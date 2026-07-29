@@ -10,6 +10,7 @@ import {
   type Activity,
   type AvailableMinutes,
   type HardGateCode,
+  type InspirationBlueprint,
   type RecommendationContext,
   type RecommendationMatch,
   type RecommendationOutcome,
@@ -42,7 +43,7 @@ function hasConstraint(
 
 /** Returns every non-relaxable reason an activity is ineligible. */
 export function evaluateHardGates(
-  activity: Activity,
+  activity: Activity | InspirationBlueprint,
   context: RecommendationContext
 ): HardGateCode[] {
   const rejected: HardGateCode[] = [];

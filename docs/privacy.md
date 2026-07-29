@@ -2,9 +2,10 @@
 
 ## Grundsatz
 
-Miris Mikroabenteuer ist für Erwachsene konzipiert und folgt Data Minimization. Der deterministische MVP benötigt keine Identität und kein serverseitiges Profil. Stand dieser Dokumentation ist die App nicht deployed; es findet daher keine Production-Erhebung durch diese Implementierung statt.
-
-Diese Datei beschreibt den verbindlichen Produktvertrag, ersetzt aber keine rechtliche Prüfung vor einer späteren Veröffentlichung.
+Miris Mikroabenteuer ist für Erwachsene konzipiert und folgt Data Minimization.
+Der deterministische Kern benötigt keine Identität und kein serverseitiges
+Profil. Diese Datei beschreibt den verbindlichen Produktvertrag, ersetzt aber
+keine rechtliche Prüfung.
 
 ## Datenmatrix
 
@@ -14,7 +15,9 @@ Diese Datei beschreibt den verbindlichen Produktvertrag, ersetzt aber keine rech
 | Local Activity State: Favorite IDs und zuletzt geöffnete Activity IDs, maximal 100 je Liste | nach „Merken“ beziehungsweise Öffnen einer Activity | Ideen lokal wiederfinden und lokale Recency abbilden | Browser `localStorage` unter `miris-mikroabenteuer:local-state:v1` | bis zur Löschung durch den Nutzer | In-app „Lokale Daten löschen“ oder Browser-Sitedaten löschen |
 | Completion Feedback: `good`, `partial`, `not_today` und optionale feste Reason Chips | optional, sobald der Abschluss-Flow genutzt wird | unmittelbare UI-Rückmeldung | nur ephemerer Component-/Session-State; keine persistente Übertragung | bis Reset, Navigation oder Session-Ende | Reset, Navigation oder Tab schließen |
 | ICS-Daten: Activity Title, Start/Ende und Beschreibung | nur beim Export | Kalenderdatei erzeugen | clientseitiger Download; keine App-Kopie | vom Zielgerät/-kalender bestimmt | Datei oder importierten Kalendereintrag lokal löschen |
+| Web-Inspiration DTO: grobes Altersband, Zeit, Setting, Child/Caregiver Energy, Budget, feste Theme-/Constraint-IDs; Provider DTO zusätzlich mit zulässigen redaktionellen Blueprint-IDs, Titeln, Teasern, Themes und Schritten | nur nach explizitem Klick und mit serverseitigem Key | drei quellenbasierte Blickwinkel innerhalb bereits geprüfter Grenzen | Request in transit; erfolgreicher Output höchstens zehn Minuten im begrenzten In-process-Cache; OpenAI Request mit `store: false` | App-Cache maximal zehn Minuten oder bis Cold Start; keine Bibliothek, Datenbank oder History | automatisch durch TTL/Cold Start; keine persönliche App-Kopie |
 | AI Route DTO: Activity ID, grobes Altersband, Zeit, Energy, Setting und canonical Ausschluss-IDs; Provider DTO zusätzlich mit kuratiertem Activity Content, aber ohne Ausschluss-IDs | nur nach expliziter Aktion im lokalen Preview und aktiviertem Feature | serverseitige Hard-Gate-Prüfung und erlaubte sprachliche/variantenspezifische Anpassung | serverseitig nur in transit; keine App-Datenbank; Provider Request mit unterstützter No-storage-Option | keine App-Retention; mögliche Provider-Sicherheits-/Betriebsaufbewahrung vor Aktivierung vertraglich prüfen | keine App-Kopie; Provider-Rechte richten sich nach dem dann geltenden Vertrag |
+| Abuse-Bucket: gekürzter SHA-256-Wert aus einer technischen Anruferkennung | bei Aufruf einer AI-Route | Rate- und Concurrency-Limit | nur flüchtiger In-process-Speicher | maximal zehn Minuten oder bis Cold Start | automatisch durch Zeitfenster/Cold Start |
 | Runtime-/Security-Logs | keine Application Analytics; minimale technische Fehlerdaten nur falls erforderlich | Betrieb und Abuse/Security | spätere Sites Runtime | vor Deployment festlegen und dokumentieren; keine sensiblen Payloads | nach Plattform-/Workspace-Prozess |
 | Environment Secrets | nicht durch Nutzer erhoben | optionaler serverseitiger Servicezugriff | `.env.local` oder spätere Sites Runtime-Konfiguration | bis Rotation/Entfernung | lokal löschen bzw. in Sites Settings entfernen und rotieren |
 
@@ -42,7 +45,32 @@ Keine sensiblen Daten gehören in URL Query Strings, Browser Storage, Error Repo
 
 ## AI Boundary
 
-AI adaptation ist standardmäßig deaktiviert, in dieser Version auf lokale Development-/Test-Previews beschränkt und nie Voraussetzung für Recommendation oder Activity mode.
+Web-Inspiration und AI adaptation sind nie Voraussetzung für Recommendation,
+Bibliothek oder Activity mode. Der kuratierte Kern erzeugt keine externe
+Anfrage.
+
+Vor einer Web-Inspiration gelten alle Bedingungen:
+
+1. Der Erwachsene löst die Websuche ausdrücklich aus.
+2. Ein serverseitiger API key ist vorhanden.
+3. Das Request-Schema akzeptiert ausschließlich grobe finite Auswahlwerte und
+   keine Namen, PLZ, exact location, Birthdate oder Freitexte.
+4. Der Server prüft alle Hard Gates gegen redaktionell freigegebene Blueprints,
+   bevor OpenAI aufgerufen wird.
+5. Die Websuche ist auf ausgewählte deutschsprachige Familien-, Bildungs-,
+   Natur- und Gesundheitsdomains begrenzt.
+6. Strukturierte Ausgabe, tatsächliche Tool-Quellen, Moderation, PII- und
+   Domain-Postvalidation sind verpflichtend.
+7. Der Request verwendet `store: false`; die App speichert kein Profil und
+   keinen Verlauf.
+
+Das Model kann nur Blueprint-ID, Titel, Kurztext und Quellen beeinflussen.
+Sämtliche Protected Fields werden danach aus der redaktionellen Vorlage
+angehängt und bleiben unverändert.
+
+Die separate AI adaptation ist standardmäßig deaktiviert, auf lokale
+Development-/Test-Previews beschränkt und nie Voraussetzung für Recommendation
+oder Activity mode.
 
 Vor einem Request gelten alle Bedingungen:
 
@@ -56,11 +84,9 @@ Vor einem Request gelten alle Bedingungen:
 
 Clientseitige Personalisierung darf erst nach der serverseitigen Validierung erfolgen. Prompts, Model Responses und unbearbeitete Provider-Fehler dürfen nicht geloggt oder an den Browser weitergegeben werden.
 
-Der vorhandene Rate-/Concurrency-Guard ist bounded und process-local. Er ist
-kein verteilter Production-Schutz und setzt sich bei Cold Starts zurück. Die
-Runtime sperrt AI deshalb in Production auch bei gesetztem Feature Flag. Eine
-spätere Freischaltung benötigt einen hosting-spezifischen durable Limiter und
-erneuten Privacy-/Security-Review.
+Der Web-Rate-/Concurrency-Guard ist bounded und process-local. Er ist kein
+verteilter globaler Kostenschutz und setzt sich bei Cold Starts zurück. Die
+Detailseiten-Adaptation bleibt in Production gesperrt.
 
 ## Deaktivierte Integrationen
 
@@ -68,4 +94,7 @@ Weather, Live Events, Accounts, D1/R2, Uploads, Google Calendar/Gmail und OAuth 
 
 ## Hosting-Caveat
 
-Die App ist nicht deployed. Vor einem späteren Sites Deployment müssen Owner/Controller, Rechtsgrundlage, Kontaktweg, Platform Logging, Retention, Löschprozess, Audience und fehlende Data/Inference Residency geprüft und in einer nutzerseitigen Privacy Notice veröffentlicht werden.
+Vor einer Nutzung außerhalb des privaten Workspace müssen Owner/Controller,
+Rechtsgrundlage, Kontaktweg, Platform Logging, Retention, Löschprozess und
+Data/Inference Residency rechtlich geprüft und in einer vollständigen
+Privacy Notice veröffentlicht werden.
