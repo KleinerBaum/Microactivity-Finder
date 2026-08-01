@@ -40,13 +40,21 @@ redaktionellen Vorlagen auswählen. Die Oberfläche und alle Inhalte sind Deutsc
 ## Lokales Setup
 
 ```bash
+nvm use
 npm ci
+```
+
+Einmalig für die lokale Playwright-Matrix unter WSL:
+
+```bash
+sudo npx playwright install --with-deps chromium
 ```
 
 Optional eine lokale Environment-Datei anlegen:
 
-```powershell
-Copy-Item .env.example .env.local
+```bash
+cp .env.example .env.local
+chmod 600 .env.local
 ```
 
 ```bash
@@ -63,6 +71,9 @@ npm run start
 ```
 
 `npm run start` ist nur ein lokaler Production-Smoke-Test. Es veröffentlicht nichts.
+
+Die dauerhafte Codex-/WSL-/Sites-Zuordnung und die sichere Runtime-Checkliste
+stehen in [`docs/LOCAL_CODEX_AND_SITES.md`](docs/LOCAL_CODEX_AND_SITES.md).
 
 ## Environment variables
 

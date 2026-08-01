@@ -18,6 +18,10 @@
 - Prefer small, reviewable diffs and canonical constants over duplicated literals.
 - Keep UI, state, exports, prompts, schemas, and tests synchronized.
 - Reproduce defects, isolate root cause, then apply the smallest viable fix.
+- Use the native WSL checkout at `/home/gerri/src/github.com/KleinerBaum/Microactivity-Finder`; never operate this repository through `/mnt/wslg/distro` or Git for Windows.
+- Run `nvm use` before Node/npm work. The pinned runtime is defined in `.nvmrc`.
+- Keep `.openai/hosting.json` limited to the opaque Sites project ID and logical storage bindings. Runtime values and secrets belong in Sites settings.
+- A successful Sites deployment plus local HTTP 200 and a 522 without an application exception is a hosting incident, not permission to make speculative application changes.
 
 ## Verification
 

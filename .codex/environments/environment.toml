@@ -1,0 +1,141 @@
+# Generated-compatible configuration for the Codex desktop app.
+version = 1
+name = "Microactivity-Finder"
+
+[setup]
+script = '''
+set -euo pipefail
+cd "${CODEX_WORKTREE_PATH:-$PWD}"
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  echo "NVM is required at $NVM_DIR/nvm.sh." >&2
+  exit 2
+fi
+. "$NVM_DIR/nvm.sh"
+nvm install
+nvm use
+
+node -e '
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 24 || (major === 24 && minor < 18)) {
+  console.error("Node.js 24.18.0 or newer is required.");
+  process.exit(2);
+}
+'
+
+npm ci
+
+if [ -f .env.example ] && [ ! -f .env.local ]; then
+  cp .env.example .env.local
+  chmod 600 .env.local
+  echo "Created ignored .env.local with safe defaults; add secrets only through an approved secure flow."
+fi
+
+git check-ignore -q .env.local
+
+if ! ldconfig -p 2>/dev/null | grep -q 'libnspr4\.so'; then
+  echo "Browser system libraries are missing. Run the 'Install browser dependencies' action once with sudo access."
+fi
+'''
+
+[setup.win32]
+script = '''
+$ErrorActionPreference = "Stop"
+if ($env:CODEX_WORKTREE_PATH) {
+  Set-Location $env:CODEX_WORKTREE_PATH
+}
+
+node -e @'
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 24 || (major === 24 && minor < 18)) {
+  console.error("Node.js 24.18.0 or newer is required.");
+  process.exit(2);
+}
+'@
+
+npm ci
+
+if ((Test-Path ".env.example") -and -not (Test-Path ".env.local")) {
+  Copy-Item ".env.example" ".env.local"
+  Write-Host "Created ignored .env.local with safe defaults; add secrets only through an approved secure flow."
+}
+
+git check-ignore -q .env.local
+'''
+
+[cleanup]
+script = "echo \"No project-specific cleanup required.\""
+
+[cleanup.win32]
+script = "Write-Host \"No project-specific cleanup required.\""
+
+[[actions]]
+name = "Start Mikroabenteuer"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+npm run dev
+'''
+
+[[actions]]
+name = "Quality gate"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+npm run check
+'''
+
+[[actions]]
+name = "Install browser dependencies"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+npx playwright install --with-deps chromium
+'''
+
+[[actions]]
+name = "Browser tests"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+if ! ldconfig -p 2>/dev/null | grep -q 'libnspr4\.so'; then
+  echo "Browser dependencies are missing. Run the 'Install browser dependencies' action first." >&2
+  exit 2
+fi
+npm run test:e2e
+'''
+
+[[actions]]
+name = "Production build"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+npm run build
+'''
+
+[[actions]]
+name = "Sites compatibility"
+icon = "tool"
+command = '''
+set -euo pipefail
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+. "$NVM_DIR/nvm.sh"
+nvm use >/dev/null
+npm run check:compat
+'''

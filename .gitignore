@@ -12,8 +12,12 @@ test-results/
 .env*
 !.env.example
 
-# Local tooling
-.codex/
+# Codex project configuration is safe to share; transient Codex state remains local.
+.codex/*
+!.codex/config.toml
+!.codex/environments/
+.codex/environments/*
+!.codex/environments/environment.toml
 .DS_Store
 Thumbs.db
 *.log
