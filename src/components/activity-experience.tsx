@@ -6,12 +6,17 @@ import {
   MATERIAL_LABELS,
   evaluateHardGates,
   getActivityById,
-  recommendationContextSchema,
+  parseRecommendationContextFromSearchParams,
+  resolveVariantActivity,
+  sanitizeRecommendationSearchParams,
   type Activity,
   type AdaptedPlan,
   type RecommendationContext,
 } from "@/src/domain";
-import { downloadActivityCalendarFile } from "@/src/lib/ics";
+import {
+  createCalendarExportActivity,
+  downloadActivityCalendarFile,
+} from "@/src/lib/ics";
 import { rememberRecentActivity } from "@/src/lib/local-storage";
 import { ActivityMetadata } from "./activity-metadata";
 import { FavoriteButton } from "./favorite-button";
@@ -52,9 +57,18 @@ export function ActivityExperience({
   const [announcement, setAnnouncement] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const activeHeadingRef = useRef<HTMLHeadingElement>(null);
-  const recommendationContext = useMemo(
-    () => parseRecommendationContext(new URLSearchParams(contextQuery)),
+  const safeContextQuery = useMemo(
+    () => sanitizeRecommendationSearchParams(new URLSearchParams(contextQuery)).toString(),
     [contextQuery],
+  );
+  const recommendationContext = useMemo(
+    () => {
+      const parsed = parseRecommendationContextFromSearchParams(
+        new URLSearchParams(safeContextQuery),
+      );
+      return parsed.success ? parsed.data : null;
+    },
+    [safeContextQuery],
   );
   const canStart = Boolean(
     activity &&
@@ -110,7 +124,20 @@ export function ActivityExperience({
   }
 
   function applyVariant(nextVariant: VariantKey) {
+    if (!activity || !recommendationContext) return;
     const isReset = variantKey === nextVariant;
+    if (
+      !isReset &&
+      evaluateHardGates(
+        resolveVariantActivity(activity, nextVariant),
+        recommendationContext,
+      ).length > 0
+    ) {
+      setAnnouncement(
+        "Dieser Plan B passt nicht zu den geprüften Angaben und bleibt deshalb ausgeschaltet.",
+      );
+      return;
+    }
     setVariantKey(isReset ? null : nextVariant);
     setAdaptedPlan(null);
     setStepIndex(0);
@@ -173,7 +200,7 @@ export function ActivityExperience({
           ) : (
             <a
               className="button button--primary"
-              href={`/entdecken${contextQuery ? `?${contextQuery}` : ""}`}
+              href={`/entdecken${safeContextQuery ? `?${safeContextQuery}` : ""}`}
             >
               Angaben sicher prüfen
             </a>
@@ -205,7 +232,7 @@ export function ActivityExperience({
           <FavoriteButton activityId={activity.id} activityTitle={activity.title} />
           <a className="button button--secondary" href="/entdecken">Neue Idee finden</a>
         </div>
-        <CalendarExport activity={activity} />
+        <CalendarExport activity={createCalendarExportActivity(activity, plan)} />
       </article>
     );
   }
@@ -414,26 +441,6 @@ function defaultLocalDateTime(): string {
   date.setMinutes(Math.ceil(date.getMinutes() / 15) * 15, 0, 0);
   const pad = (value: number) => String(value).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
-
-function parseRecommendationContext(
-  searchParams: Pick<URLSearchParams, "get" | "getAll">,
-): RecommendationContext | null {
-  const budgetValue = searchParams.get("maxBudgetEur");
-  const parsed = recommendationContextSchema.safeParse({
-    schemaVersion: "1.0.0",
-    ageBand: searchParams.get("ageBand"),
-    availableMinutes: Number(searchParams.get("availableMinutes")),
-    setting: searchParams.get("setting"),
-    childEnergy: searchParams.get("childEnergy"),
-    caregiverEnergy: searchParams.get("caregiverEnergy"),
-    ...(budgetValue === null ? {} : { maxBudgetEur: Number(budgetValue) }),
-    themes: searchParams.getAll("themes"),
-    constraints: searchParams.getAll("constraints"),
-    seed: searchParams.get("seed") || "activity-session",
-  });
-  if (!parsed.success) return null;
-  return parsed.data;
 }
 
 function OptionalAdaptation({

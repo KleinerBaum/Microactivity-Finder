@@ -161,6 +161,10 @@ function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("de-DE");
 }
 
+function normalizedWording(value: string): string {
+  return normalized(value).replace(/\s+/gu, " ").trim();
+}
+
 export type DomainWordingValidation =
   | { safe: true }
   | {
@@ -171,7 +175,8 @@ export type DomainWordingValidation =
         | "age_claim_rejected"
         | "invented_hazard_rejected"
         | "invented_material_rejected"
-        | "invented_location_rejected";
+        | "invented_location_rejected"
+        | "non_canonical_wording_rejected";
     };
 
 /**
@@ -182,18 +187,34 @@ export function validateModelWording(args: {
   activity: Activity | InspirationBlueprint;
   wording: { title: string; summary: string };
   selectedPlan: string[];
+  canonicalWording?: { title: string; summary: string };
 }): DomainWordingValidation {
   const output = `${args.wording.title}\n${args.wording.summary}`;
+  // Keep the most important explicit safety/privacy rejection reasons useful
+  // to callers, even when the text also fails the canonical-copy contract.
   if (containsValueLevelPII(output)) {
     return { safe: false, reason: "pii_guard_rejected" };
   }
   if (containsSafetyWeakeningClaim(output)) {
     return { safe: false, reason: "safety_claim_rejected" };
   }
+
+  if (args.canonicalWording) {
+    if (
+      normalizedWording(args.wording.title) !==
+        normalizedWording(args.canonicalWording.title) ||
+      normalizedWording(args.wording.summary) !==
+        normalizedWording(args.canonicalWording.summary)
+    ) {
+      return { safe: false, reason: "non_canonical_wording_rejected" };
+    }
+    // Exact editorial copy has already passed the activity content contract.
+    return { safe: true };
+  }
+
   if (AGE_CLAIM.test(output)) {
     return { safe: false, reason: "age_claim_rejected" };
   }
-
   for (const term of HAZARD_TERMS) {
     if (term.pattern.test(output) && !args.activity.safety.hazards.includes(term.hazard)) {
       return { safe: false, reason: "invented_hazard_rejected" };

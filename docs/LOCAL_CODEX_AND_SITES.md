@@ -7,10 +7,10 @@
 | Codex local project | `Microactivity-Finder` |
 | Native WSL folder | `/home/gerri/src/github.com/KleinerBaum/Microactivity-Finder` |
 | GitHub repository | `KleinerBaum/Microactivity-Finder` |
-| Sites title | `Mikroabenteuer` |
-| Sites URL | `https://miris-microactivities.gerrit22.chatgpt.site` |
+| Sites title | `Microactivity Finder` |
+| Sites URL | `https://microactivity-finder.gerri-f-aus-e.chatgpt.site` |
 | Sites project | Value committed in `.openai/hosting.json` |
-| Intended access | Custom, owner-only |
+| Required access before release | Custom, owner-only |
 
 Do not use `/mnt/wslg/distro/...` as a project folder. It is a read-only mirror
 and breaks reliable Git and Codex operations.
@@ -65,8 +65,8 @@ settings; production adaptation remains disabled in code.
    runtime values or credentials.
 4. Push the exact reviewed commit to GitHub and then to the short-lived Sites
    source repository without storing its credential in Git configuration.
-5. Save one Sites version from that exact commit and deploy it with verified
-   owner-only access.
+5. Save one Sites version from that exact commit and deploy it only after a
+   readback confirms custom owner-only access and no allowed groups.
 6. Verify the production URL after the deployment reaches `succeeded`.
 
 If production returns Cloudflare 522 while the same build returns local HTTP

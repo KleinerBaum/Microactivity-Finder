@@ -1,4 +1,5 @@
 import { ContextForm } from "@/src/components/context-form";
+import { sanitizeRecommendationQueryRecord } from "@/src/domain";
 
 export const metadata = { title: "Idee finden" };
 
@@ -8,11 +9,7 @@ type DiscoverPageProps = {
 
 export default async function DiscoverPage({ searchParams }: DiscoverPageProps) {
   const queryValues = await searchParams;
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(queryValues)) {
-    if (Array.isArray(value)) value.forEach((entry) => query.append(key, entry));
-    else if (value !== undefined) query.set(key, value);
-  }
+  const query = sanitizeRecommendationQueryRecord(queryValues);
 
   return (
     <main id="main-content" className="narrow-page page-section" tabIndex={-1}>

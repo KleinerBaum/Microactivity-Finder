@@ -50,6 +50,10 @@ export type AIOutboundPayload = {
     title: string;
     teaser: string;
     selectedPlan: string[];
+    canonicalWording: {
+      title: string;
+      summary: string;
+    };
   };
   context: {
     ageBand: AIAdaptationRequest["ageBand"];
@@ -138,12 +142,17 @@ export function buildAIOutboundPayload(
   request: AIAdaptationRequest
 ): AIOutboundPayload {
   const parsed = AIAdaptationRequestSchema.parse(request);
+  const curatedPlan = buildCuratedPlan(activity, parsed);
   return {
     activity: {
       id: activity.id,
       title: activity.title,
       teaser: activity.teaser,
-      selectedPlan: selectedPlan(activity, parsed)
+      selectedPlan: selectedPlan(activity, parsed),
+      canonicalWording: {
+        title: curatedPlan.title,
+        summary: curatedPlan.summary
+      }
     },
     context: {
       ageBand: parsed.ageBand,
@@ -305,9 +314,9 @@ export async function defaultAdaptationModelCall(args: {
       store: false,
       reasoning: { effort: "none" },
       instructions:
-        "Formuliere ausschließlich einen ruhigen deutschen Titel und eine kurze, erwachsenenorientierte Zusammenfassung. " +
-        "Erfinde oder erwähne keine Altersgrenze, Aufsicht, Gefahr, Materialien oder Orte. " +
-        "Erfinde keine personenbezogenen Angaben. Die gelieferten Schritte sind nur Kontext und dürfen nicht verändert werden.",
+        "Gib ausschließlich den mit canonicalWording gelieferten deutschen Titel und die Zusammenfassung exakt unverändert zurück. " +
+        "Wähle keine anderen Wörter, erwähne keine Altersgrenze, Aufsicht, Gefahr, Materialien, Orte oder personenbezogene Angaben. " +
+        "Die gelieferten Schritte sind nur Kontext und dürfen nicht verändert werden.",
       input: JSON.stringify(args.payload),
       text: { format: zodTextFormat(ModelWordingSchema, "activity_wording") }
     },
@@ -402,7 +411,11 @@ async function executeAdaptation(args: {
   const domainValidation = validateModelWording({
     activity: args.activity,
     wording,
-    selectedPlan: args.payload.activity.selectedPlan
+    selectedPlan: args.payload.activity.selectedPlan,
+    canonicalWording: {
+      title: args.curatedPlan.title,
+      summary: args.curatedPlan.summary
+    }
   });
   if (!domainValidation.safe) {
     return {
@@ -414,8 +427,8 @@ async function executeAdaptation(args: {
 
   const plan = AdaptedPlanSchema.parse({
     ...args.curatedPlan,
-    title: wording.title,
-    summary: wording.summary,
+    title: args.curatedPlan.title,
+    summary: args.curatedPlan.summary,
     generatedBy: "ai_adapted",
     model: args.config.model
   });

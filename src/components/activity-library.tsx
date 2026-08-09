@@ -174,7 +174,8 @@ function FilterCheckbox({
 
 function matchesLibrary(activity: Activity, query: string, filters: LibraryFilters): boolean {
   const normalizedQuery = query.trim().toLocaleLowerCase("de-DE");
-  const searchable = `${activity.title} ${activity.teaser} ${activity.themes.join(" ")}`
+  const localizedThemes = activity.themes.map((theme) => THEME_LABELS[theme]);
+  const searchable = `${activity.title} ${activity.teaser} ${localizedThemes.join(" ")}`
     .toLocaleLowerCase("de-DE");
   const settingMatches =
     filters.setting === "all" ||

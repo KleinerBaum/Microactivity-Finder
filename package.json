@@ -17,8 +17,9 @@
     "test:e2e": "playwright test",
     "test:e2e:server": "tsx scripts/prepare-e2e-server.ts && vinext dev --hostname 127.0.0.1 --port 4173",
     "check:compat": "vinext check",
-    "check": "npm run lint && npm run typecheck && npm test && npm run test:contract && npm run check:compat",
-    "audit:content": "tsx scripts/audit-content.ts"
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:contract && npm run audit:content && npm run check:compat",
+    "audit:content": "tsx scripts/audit-content.ts",
+    "audit:production": "npm audit --omit=dev"
   },
   "dependencies": {
     "openai": "6.48.0",

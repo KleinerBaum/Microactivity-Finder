@@ -4,13 +4,15 @@ import { type FormEvent, useMemo, useRef, useState } from "react";
 import {
   AGE_BANDS,
   AGE_BAND_LABELS,
-  AVAILABLE_MINUTES,
   AVAILABLE_MINUTE_LABELS,
   BUDGET_LIMITS_EUR,
   BUDGET_LIMIT_LABELS,
-  SETTINGS,
+  CURATED_AVAILABLE_MINUTES,
+  CURATED_SETTINGS,
   SETTING_LABELS,
   THEME_LABELS,
+  createRecommendationSeed,
+  sanitizeRecommendationSearchParams,
 } from "@/src/domain";
 
 const CHILD_ENERGY_OPTIONS = [
@@ -55,8 +57,11 @@ const REQUIRED_GROUPS = [
 export function ContextForm({ initialQuery = "" }: { initialQuery?: string }) {
   const [errors, setErrors] = useState<string[]>([]);
   const errorRef = useRef<HTMLDivElement>(null);
-  const seed = new Date().toLocaleDateString("sv-SE");
-  const initialValues = useMemo(() => new URLSearchParams(initialQuery), [initialQuery]);
+  const seed = createRecommendationSeed();
+  const initialValues = useMemo(
+    () => sanitizeRecommendationSearchParams(new URLSearchParams(initialQuery)),
+    [initialQuery],
+  );
 
   function validate(event: FormEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget);
@@ -107,7 +112,7 @@ export function ContextForm({ initialQuery = "" }: { initialQuery?: string }) {
           name="availableMinutes"
           wide
           selectedValue={initialValues.get("availableMinutes")}
-          options={AVAILABLE_MINUTES.map((value) => ({
+          options={CURATED_AVAILABLE_MINUTES.map((value) => ({
             value: String(value),
             label: AVAILABLE_MINUTE_LABELS[value],
           }))}
@@ -117,8 +122,11 @@ export function ContextForm({ initialQuery = "" }: { initialQuery?: string }) {
           name="setting"
           wide
           selectedValue={initialValues.get("setting")}
-          options={SETTINGS.map((value) => ({ value, label: SETTING_LABELS[value] }))}
+          options={CURATED_SETTINGS.map((value) => ({ value, label: SETTING_LABELS[value] }))}
         />
+        <p className="helper-text">
+          Die geprüfte Bibliothek bietet aktuell Ideen für draußen ab 45 Minuten.
+        </p>
         <ChoiceFieldset
           legend="Was darf der Moment kosten?"
           name="maxBudgetEur"

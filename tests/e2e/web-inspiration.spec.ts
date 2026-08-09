@@ -6,19 +6,16 @@ import type {
   WebInspirationItem,
   WebInspirationResult
 } from "@/src/domain/schemas";
-import { chooseMatchingContext, waitForApp } from "./helpers";
+import { waitForApp } from "./helpers";
 
 const sourceUrl = "https://www.nabu.de/familie/mikroaktivitaeten";
 
-function webItem(
-  blueprint: InspirationBlueprint,
-  index: number
-): WebInspirationItem {
+function webItem(blueprint: InspirationBlueprint): WebInspirationItem {
   return {
     schemaVersion: "1.0.0",
     blueprintId: blueprint.id,
-    title: `Web-Funke ${index + 1}: ${blueprint.title}`,
-    teaser: "Ein aktueller Blick aus einer ausgewählten Familien- oder Naturquelle.",
+    title: blueprint.title,
+    teaser: blueprint.teaser,
     ageMinMonths: blueprint.ageMinMonths,
     ageMaxMonths: blueprint.ageMaxMonths,
     durationMinutes: blueprint.durationMinutes,
@@ -31,7 +28,7 @@ function webItem(
     safety: blueprint.safety,
     fitReasons: [
       "Für 4–6 Jahre redaktionell geprüft",
-      "Passt in 10 Minuten",
+      "Direkt aus einer geprüften Blaupause übernommen",
       "Kostenlos und ohne Auto"
     ],
     sources: [{ url: sourceUrl, label: "nabu.de" }],
@@ -47,9 +44,9 @@ if (!first || !second || !third) {
 const mockedResult: WebInspirationResult = {
   status: "generated",
   items: [
-    webItem(first, 0),
-    webItem(second, 1),
-    webItem(third, 2)
+    webItem(first),
+    webItem(second),
+    webItem(third)
   ]
 };
 
@@ -66,10 +63,11 @@ test("web inspiration is explicit, finite, sourced and consistently formatted", 
     });
   });
 
-  await page.goto("/entdecken");
-  await chooseMatchingContext(page, "10");
-  await page.locator('label[for="theme-nature"]').click();
-  await page.getByRole("button", { name: "Bis zu 3 Ideen zeigen" }).click();
+  // The UI no longer advertises an unsupported 10-minute option. A legacy
+  // canonical URL still receives the explicit no-match state and can opt in.
+  await page.goto(
+    "/ideen?ageBand=4_6&availableMinutes=10&setting=outdoor&childEnergy=low&caregiverEnergy=low&maxBudgetEur=0&themes=nature&seed=2026-08-09"
+  );
 
   await expect(page.getByRole("heading", { name: /keine geprüfte Idee/ })).toBeVisible();
   await waitForApp(page);

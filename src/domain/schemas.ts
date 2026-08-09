@@ -86,11 +86,29 @@ export const ParentPromptSchema = z
   })
   .strict();
 
+export const VariantConstraintSchema = z
+  .discriminatedUnion("mode", [
+    z.object({ mode: z.literal("safety_invariant") }).strict(),
+    z
+      .object({
+        mode: z.literal("context_revalidation"),
+        setting: SettingSchema.optional(),
+        materialsRequired: uniqueArray(MaterialIdSchema, MATERIAL_IDS.length).optional()
+      })
+      .strict()
+      .refine(
+        (constraint) =>
+          constraint.setting !== undefined || constraint.materialsRequired !== undefined,
+        { message: "Context-revalidated variants require a constraint override" }
+      )
+  ]);
+
 export const ActivityVariantSchema = z
   .object({
     title: nonEmptyText(120),
     summary: nonEmptyText(400),
-    steps: z.array(nonEmptyText(400)).min(1).max(8)
+    steps: z.array(nonEmptyText(400)).min(1).max(8),
+    contract: VariantConstraintSchema.optional()
   })
   .strict();
 
@@ -101,7 +119,33 @@ export const ActivityVariantsSchema = z
     indoor: ActivityVariantSchema,
     noMaterials: ActivityVariantSchema
   })
-  .strict();
+  .strict()
+  .transform((variants) => ({
+    quieter: {
+      ...variants.quieter,
+      contract: variants.quieter.contract ?? { mode: "safety_invariant" as const }
+    },
+    moreActive: {
+      ...variants.moreActive,
+      contract: variants.moreActive.contract ?? {
+        mode: "safety_invariant" as const
+      }
+    },
+    indoor: {
+      ...variants.indoor,
+      contract: variants.indoor.contract ?? {
+        mode: "context_revalidation" as const,
+        setting: "indoor" as const
+      }
+    },
+    noMaterials: {
+      ...variants.noMaterials,
+      contract: variants.noMaterials.contract ?? {
+        mode: "context_revalidation" as const,
+        materialsRequired: [] as const
+      }
+    }
+  }));
 
 export const ActivitySafetySchema = z
   .object({
@@ -164,6 +208,25 @@ export const ActivitySchema = z
   .refine((activity) => activity.ageMinMonths <= activity.ageMaxMonths, {
     message: "ageMinMonths must not exceed ageMaxMonths",
     path: ["ageMaxMonths"]
+  })
+  .superRefine((activity, context) => {
+    if (activity.provenance.sourceId !== activity.id) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Curated provenance sourceId must match the activity ID",
+        path: ["provenance", "sourceId"]
+      });
+    }
+    if (
+      activity.provenance.editorialStatus === "approved" &&
+      !activity.provenance.reviewedAt
+    ) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Approved curated activities require reviewedAt provenance",
+        path: ["provenance", "reviewedAt"]
+      });
+    }
   });
 
 export const ActivitiesSchema = z
@@ -428,6 +491,7 @@ export type HardGateCode = z.infer<typeof HardGateCodeSchema>;
 export type ActivityStep = z.infer<typeof ActivityStepSchema>;
 export type ParentPrompt = z.infer<typeof ParentPromptSchema>;
 export type ActivityVariant = z.infer<typeof ActivityVariantSchema>;
+export type VariantConstraint = z.infer<typeof VariantConstraintSchema>;
 export type ActivitySafety = z.infer<typeof ActivitySafetySchema>;
 export type Activity = z.infer<typeof ActivitySchema>;
 export type RecommendationContext = z.infer<typeof RecommendationContextSchema>;

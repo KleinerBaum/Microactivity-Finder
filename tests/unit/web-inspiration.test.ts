@@ -33,17 +33,18 @@ const enabledEnv = {
 } as NodeJS.ProcessEnv;
 
 const sourceUrl = "https://www.nabu.de/familie/mikroaktivitaeten";
+const unrelatedTrustedSourceUrl = "https://familienportal.de/familie/spielideen";
 const safeModeration = async () => ({ flagged: false });
 
 function modelCallWith(
-  summary = "Ein frischer gemeinsamer Blick auf eine kleine Idee im Alltag."
+  summary?: string
 ): WebInspirationModelCall {
   return async ({ candidates }) => ({
     output: {
-      inspirations: candidates.slice(0, 3).map((candidate, index) => ({
+      inspirations: candidates.slice(0, 3).map((candidate) => ({
         blueprintId: candidate.id,
-        title: `Gemeinsamer Entdeckerfunke ${index + 1}`,
-        summary,
+        title: candidate.title,
+        summary: summary ?? candidate.teaser,
         sourceUrls: [sourceUrl]
       })) as [
         {
@@ -144,7 +145,7 @@ describe("web-grounded inspiration boundary", () => {
     }
   });
 
-  it("falls back to editorial wording when model text invents an age claim", async () => {
+  it("fails closed when model wording is not canonical", async () => {
     const result = await generateWebInspiration({
       request,
       env: enabledEnv,
@@ -152,15 +153,7 @@ describe("web-grounded inspiration boundary", () => {
       moderationCheck: safeModeration,
       callerKey: "unsafe-wording-caller"
     });
-    expect(result.status).toBe("generated");
-    if (result.status !== "generated") return;
-    for (const item of result.items) {
-      const blueprint = INSPIRATION_BLUEPRINTS.find(
-        ({ id }) => id === item.blueprintId
-      )!;
-      expect(item.title).toBe(blueprint.title);
-      expect(item.teaser).toBe(blueprint.teaser);
-    }
+    expect(result).toEqual({ status: "unavailable" });
   });
 
   it("fails closed when sources are untrusted or moderation flags output", async () => {
@@ -215,10 +208,72 @@ describe("web-grounded inspiration boundary", () => {
     ).resolves.toEqual({ status: "unavailable" });
   });
 
+  it("rejects an item whose claimed source was not used by its web search", async () => {
+    const mismatchedSources: WebInspirationModelCall = async ({ candidates }) => ({
+      output: {
+        inspirations: candidates.slice(0, 3).map((candidate) => ({
+          blueprintId: candidate.id,
+          title: candidate.title,
+          summary: candidate.teaser,
+          sourceUrls: [unrelatedTrustedSourceUrl]
+        })) as [
+          {
+            blueprintId: string;
+            title: string;
+            summary: string;
+            sourceUrls: [string];
+          },
+          {
+            blueprintId: string;
+            title: string;
+            summary: string;
+            sourceUrls: [string];
+          },
+          {
+            blueprintId: string;
+            title: string;
+            summary: string;
+            sourceUrls: [string];
+          }
+        ]
+      },
+      sources: [sourceUrl]
+    });
+    await expect(
+      generateWebInspiration({
+        request,
+        env: enabledEnv,
+        modelCall: mismatchedSources,
+        moderationCheck: safeModeration,
+        callerKey: "mismatched-source-caller"
+      })
+    ).resolves.toEqual({ status: "unavailable" });
+  });
+
+  it("counts cache hits toward the bounded caller request budget", async () => {
+    const modelCall = vi.fn(modelCallWith());
+    const results = [];
+    for (let index = 0; index < 6; index += 1) {
+      results.push(
+        await generateWebInspiration({
+          request,
+          env: enabledEnv,
+          modelCall,
+          moderationCheck: safeModeration,
+          callerKey: "cache-budget-caller",
+          now: 1_000 + index
+        })
+      );
+    }
+    expect(results.at(-1)).toEqual({ status: "rate_limited" });
+    expect(modelCall).toHaveBeenCalledTimes(1);
+  });
+
   it("uses a bounded production configuration", () => {
     expect(
       resolveWebInspirationConfig({
         NODE_ENV: "test",
+        ENABLE_WEB_INSPIRATION: "true",
         OPENAI_API_KEY: "present",
         OPENAI_WEB_SEARCH_TIMEOUT_MS: "999999"
       } as NodeJS.ProcessEnv)
@@ -227,5 +282,14 @@ describe("web-grounded inspiration boundary", () => {
       model: "gpt-5.6-terra",
       timeoutMs: 45_000
     });
+  });
+
+  it("defaults the optional web feature to disabled until private ingress is configured", () => {
+    expect(
+      resolveWebInspirationConfig({
+        NODE_ENV: "production",
+        OPENAI_API_KEY: "present"
+      } as NodeJS.ProcessEnv).enabled
+    ).toBe(false);
   });
 });

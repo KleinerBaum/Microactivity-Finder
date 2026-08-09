@@ -1,4 +1,6 @@
 export const SCHEMA_VERSION = "1.0.0" as const;
+export const DEFAULT_LOCALE = "de-DE" as const;
+export const DEFAULT_TIME_ZONE = "Europe/Berlin" as const;
 
 export const AGE_BANDS = ["2_3", "4_6"] as const;
 export const AVAILABLE_MINUTES = [10, 20, 30, 45, 60, 90] as const;

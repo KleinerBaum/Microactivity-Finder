@@ -55,6 +55,26 @@ describe("ActivityExperience", () => {
     expect(screen.getByRole("button", { name: "Ruhiger" })).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("rejects a variant when its own constraints fail the active context", async () => {
+    const user = userEvent.setup();
+    const activity = APPROVED_ACTIVITIES[0];
+    render(
+      <ActivityExperience
+        activityId={activity.id}
+        contextQuery={ELIGIBLE_CONTEXT_QUERY}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Aktivität starten" }));
+    await user.click(screen.getByRole("button", { name: "Nach drinnen" }));
+
+    expect(screen.queryByText("Plan B: Nach drinnen")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nach drinnen" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByRole("heading", { name: "Wichtig für die Sicherheit" })).toBeVisible();
+  });
+
   it("keeps a direct library detail view browse-only without a valid context", () => {
     const activity = APPROVED_ACTIVITIES[0];
     render(<ActivityExperience activityId={activity.id} />);

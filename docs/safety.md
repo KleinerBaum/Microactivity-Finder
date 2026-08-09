@@ -60,15 +60,15 @@ Vor dem Start sind mindestens sichtbar:
 - Stop Conditions
 - erforderliche Materials und bekannte Allergy-Hinweise
 
-Im Activity mode bleiben Supervision und Stop Conditions erreichbar und bei erhöhtem Risiko persistent sichtbar. Die vier Varianten `quieter`, `moreActive`, `indoor` und `noMaterials` besitzen redaktionell geprüfte Schritte; eine Variante darf keine neue ungeprüfte Gefahr einführen.
+Im Activity mode bleiben Supervision und Stop Conditions erreichbar und bei erhöhtem Risiko persistent sichtbar. Varianten mit unveränderten Constraints sind explizit als `safety_invariant` markiert. Die Varianten `indoor` und `noMaterials` erhalten eigene Constraint-Overrides und werden vor Aktivierung erneut gegen die aktuellen Hard Gates geprüft; bei Konflikt bleiben sie ausgeschaltet. Keine Variante darf eine neue ungeprüfte Gefahr einführen.
 
 ## AI Boundary
 
 Das Model ist weder Hard-Gate- noch Safety-Autorität. Die optionale Websuche
 darf nach explizitem Opt-in nur drei bereits geeignete redaktionelle Blueprints
-auswählen sowie Titel, Kurztext und echte Quellen ergänzen. Die separate lokale
-Detailseiten-Adaptation darf nur Sprache und eine bereits freigegebene Variante
-einer Activity anpassen.
+und direkt verwendete Quellen auswählen. Titel und Kurztext werden immer aus
+der redaktionellen Vorlage übernommen. Die separate lokale Detailseiten-
+Adaptation darf nur eine bereits freigegebene Variante einer Activity wählen.
 
 Unveränderlich sind:
 
@@ -81,10 +81,9 @@ Unveränderlich sind:
 
 Ebenfalls unverändert bleiben Materialien, Schritte und Parent Prompts. Jede
 Web-Antwort wird strukturell validiert, moderiert und anschließend ausschließlich
-mit Protected Fields aus dem redaktionellen Blueprint vervollständigt. Unsichere
-Wortwahl fällt auf den redaktionellen Titel und Teaser zurück; ungültige IDs,
-fehlende vertrauenswürdige Quellen oder technische Fehler liefern kein
-generiertes Ergebnis.
+mit Protected Fields aus dem redaktionellen Blueprint vervollständigt. Jede
+nicht-kanonische Wortwahl, ungültige ID, fehlende direkt verwendete Quelle oder
+technische Fehler liefern kein generiertes Ergebnis.
 
 ## Stop- und Incident-Verhalten
 

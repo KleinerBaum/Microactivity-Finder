@@ -12,6 +12,10 @@ test("library search, progressive filters and empty reset work", async ({ page }
   await page.getByRole("button", { name: "Filter zurücksetzen" }).click();
   await expect(page.getByText("6 Ideen gefunden")).toBeVisible();
 
+  await page.getByLabel("Bibliothek durchsuchen").fill("Achtsamkeit");
+  await expect(page.getByText("6 Ideen gefunden")).toBeVisible();
+  await page.getByLabel("Bibliothek durchsuchen").fill("");
+
   await page.getByText("Weitere Filter", { exact: true }).click();
   await page.locator('label[for="library-no-materials"]').click();
   const resultText = await page.locator("p.result-count[role=status]").textContent();

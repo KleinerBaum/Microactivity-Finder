@@ -14,9 +14,13 @@ export function LocalDataControls() {
   }
 
   function clearData() {
-    clearLocalActivityState();
+    const cleared = clearLocalActivityState();
     setConfirming(false);
-    setStatus("Lokale Favoriten und zuletzt geöffnete Ideen wurden gelöscht.");
+    setStatus(
+      cleared
+        ? "Lokale Favoriten und zuletzt geöffnete Ideen wurden gelöscht."
+        : "Lokale Daten konnten auf diesem Gerät nicht gelöscht werden.",
+    );
     requestAnimationFrame(() => triggerRef.current?.focus());
   }
 

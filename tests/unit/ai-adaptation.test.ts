@@ -48,22 +48,26 @@ const activity: Activity = {
     quieter: {
       title: "Stilles Wolkenkino",
       summary: "Schaut eine Minute still nach oben.",
-      steps: ["Setzt euch ruhig hin.", "Zeigt nur mit dem Finger auf Formen."]
+      steps: ["Setzt euch ruhig hin.", "Zeigt nur mit dem Finger auf Formen."],
+      contract: { mode: "safety_invariant" }
     },
     moreActive: {
       title: "Wolkenbewegungen",
       summary: "Stellt gefundene Formen mit dem Körper dar.",
-      steps: ["Findet eine Form.", "Stellt sie auf freier Fläche nach."]
+      steps: ["Findet eine Form.", "Stellt sie auf freier Fläche nach."],
+      contract: { mode: "safety_invariant" }
     },
     indoor: {
       title: "Wolken am Fenster",
       summary: "Beobachtet Wolken sicher durch ein geschlossenes Fenster.",
-      steps: ["Bleibt auf dem Boden.", "Schaut durch das geschlossene Fenster."]
+      steps: ["Bleibt auf dem Boden.", "Schaut durch das geschlossene Fenster."],
+      contract: { mode: "context_revalidation", setting: "indoor" }
     },
     noMaterials: {
       title: "Wolkenkino ohne Material",
       summary: "Ihr braucht nur einen freien Blick.",
-      steps: ["Sucht einen sicheren Platz.", "Beschreibt eure Wolkenbilder."]
+      steps: ["Sucht einen sicheren Platz.", "Beschreibt eure Wolkenbilder."],
+      contract: { mode: "context_revalidation", materialsRequired: [] }
     }
   },
   safety: {
@@ -108,8 +112,8 @@ const enabledEnv = {
 
 const safeModeration: ModerationCheck = async () => ({ flagged: false });
 const safeWording = {
-  title: "Ruhiges Wolkenkino",
-  summary: "Ein kurzer gemeinsamer Blick in den Himmel."
+  title: activity.variants.quieter.title,
+  summary: activity.variants.quieter.summary
 };
 
 describe("AI adaptation boundary", () => {
@@ -201,10 +205,7 @@ describe("AI adaptation boundary", () => {
       request,
       env: enabledEnv,
       moderationCheck: safeModeration,
-      modelCall: async () => ({
-        title: "Ein ruhiger Blick nach oben",
-        summary: "Nehmt euch gemeinsam einen stillen Wolkenmoment."
-      })
+      modelCall: async () => safeWording
     });
     expect(result.status).toBe("adapted");
     expect(result).not.toHaveProperty("fingerprint");
@@ -251,6 +252,23 @@ describe("AI adaptation boundary", () => {
         selectedPlan: activity.variants.quieter.steps
       })
     ).toEqual({ safe: false, reason });
+  });
+
+  it.each([
+    "Gemeinsam Seifenblasen beobachten.",
+    "Ein ruhiger Moment auf der Terrasse."
+  ])("rejects a non-canonical model wording: %s", async (summary) => {
+    const result = await adaptActivity({
+      activity,
+      request,
+      env: enabledEnv,
+      moderationCheck: safeModeration,
+      modelCall: async () => ({ title: safeWording.title, summary })
+    });
+    expect(result).toMatchObject({
+      status: "curated_fallback",
+      reason: "non_canonical_wording_rejected"
+    });
   });
 
   it("fails closed for flagged input before the model call", async () => {

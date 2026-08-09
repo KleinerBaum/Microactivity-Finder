@@ -1,10 +1,18 @@
-import type { Activity } from "@/src/domain";
+import type { Activity, AdaptedPlan } from "@/src/domain";
 
 type CalendarFileOptions = {
   start: Date;
   now?: Date;
   uid?: string;
 };
+
+/** Keeps immutable activity constraints while exporting the visible active plan. */
+export function createCalendarExportActivity(
+  activity: Activity,
+  plan: Pick<AdaptedPlan, "title" | "summary">,
+): Activity {
+  return { ...activity, title: plan.title, teaser: plan.summary };
+}
 
 function escapeIcsText(value: string): string {
   return value

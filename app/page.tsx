@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { ContextForm } from "@/src/components/context-form";
 import { SavedActivities } from "@/src/components/saved-activities";
-import { APPROVED_ACTIVITIES, THEME_LABELS } from "@/src/domain";
+import {
+  APPROVED_ACTIVITIES,
+  CURATED_AVAILABLE_MINUTES,
+  THEME_LABELS,
+} from "@/src/domain";
 
 export default function HomePage() {
   const libraryPreview = APPROVED_ACTIVITIES.slice(0, 3);
+  const minimumCuratedMinutes = CURATED_AVAILABLE_MINUTES[0] ?? 45;
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -29,7 +34,7 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="hero-facts" aria-label="Die wichtigsten Eigenschaften">
-            <li><strong>10 Min.</strong><span>reichen schon</span></li>
+            <li><strong>ab {minimumCuratedMinutes} Min.</strong><span>geprüfte Ideen</span></li>
             <li><strong>0 Profile</strong><span>keine Namen nötig</span></li>
             <li><strong>2 Wege</strong><span>kuratiert oder Web-Impuls</span></li>
           </ul>
@@ -80,7 +85,10 @@ export default function HomePage() {
           <article>
             <span className="section-number">01</span>
             <h3>Klein im Aufwand</h3>
-            <p>Zehn Minuten, Dinge aus dem Alltag und ein überschaubarer Start.</p>
+            <p>
+              Derzeit ab {minimumCuratedMinutes} Minuten, ohne Material und mit
+              überschaubarem Start.
+            </p>
           </article>
           <article>
             <span className="section-number">02</span>

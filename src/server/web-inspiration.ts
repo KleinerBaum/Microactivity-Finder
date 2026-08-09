@@ -20,6 +20,7 @@ import {
   type RecommendationContext,
   type WebInspirationModelOutput,
   type WebInspirationRequest,
+  type WebInspirationItem,
   type WebInspirationResult
 } from "@/src/domain";
 import {
@@ -120,7 +121,7 @@ export function resolveWebInspirationConfig(
   const parsedTimeout = Number(env.OPENAI_WEB_SEARCH_TIMEOUT_MS);
   return {
     enabled:
-      env.ENABLE_WEB_INSPIRATION !== "false" && Boolean(env.OPENAI_API_KEY),
+      env.ENABLE_WEB_INSPIRATION === "true" && Boolean(env.OPENAI_API_KEY),
     apiKey: env.OPENAI_API_KEY,
     model: env.OPENAI_MODEL_INSPIRATION?.trim() || DEFAULT_MODEL,
     timeoutMs:
@@ -182,7 +183,7 @@ export async function defaultWebInspirationModelCall(args: {
         "Du recherchierst für erwachsene Bezugspersonen nach einem frischen, alltagstauglichen Blick auf gemeinsames Spiel mit Kindern. " +
         "Nutze die Websuche und ausschließlich seriöse deutschsprachige Bildungs-, Familien-, Natur- oder Gesundheitsquellen. " +
         "Wähle exakt drei verschiedene IDs aus den gelieferten Kandidaten. Erfinde keine neue Aktivität und ändere keine Schritte. " +
-        "Formuliere nur einen warmen deutschen Titel und eine kurze Zusammenfassung. " +
+        "Kopiere für jeden Eintrag ausschließlich den mitgelieferten Titel und Teaser des gewählten Kandidaten exakt. " +
         "Nenne keine Alterszahlen, Aufsicht, Gefahren, Materialien, konkrete Orte, Wetter, Veranstaltungen oder personenbezogene Angaben. " +
         "Jeder Eintrag muss ein bis zwei tatsächlich verwendete Quellen-URLs enthalten.",
       input: JSON.stringify(outboundPayload(args.request, args.candidates)),
@@ -404,7 +405,8 @@ async function executeGeneration(args: {
   }
 
   const sourceSet = new Set(sources);
-  const items = selected.map(({ inspiration, blueprint }) => {
+  const items: WebInspirationItem[] = [];
+  for (const { inspiration, blueprint } of selected) {
     const safeBlueprint = blueprint!;
     const wording = validateModelWording({
       activity: safeBlueprint,
@@ -412,20 +414,23 @@ async function executeGeneration(args: {
         title: inspiration.title,
         summary: inspiration.summary
       },
-      selectedPlan: safeBlueprint.steps.map((step) => step.text)
+      selectedPlan: safeBlueprint.steps.map((step) => step.text),
+      canonicalWording: {
+        title: safeBlueprint.title,
+        summary: safeBlueprint.teaser
+      }
     });
+    if (!wording.safe) return { status: "unavailable" };
     const itemSources = uniqueTrustedUrls(inspiration.sourceUrls).filter((url) =>
       sourceSet.has(url)
     );
-    const selectedSources = (itemSources.length > 0 ? itemSources : sources).slice(
-      0,
-      2
-    );
-    return WebInspirationItemSchema.parse({
+    if (itemSources.length === 0) return { status: "unavailable" };
+    const selectedSources = itemSources.slice(0, 2);
+    items.push(WebInspirationItemSchema.parse({
       schemaVersion: SCHEMA_VERSION,
       blueprintId: safeBlueprint.id,
-      title: wording.safe ? inspiration.title : safeBlueprint.title,
-      teaser: wording.safe ? inspiration.summary : safeBlueprint.teaser,
+      title: safeBlueprint.title,
+      teaser: safeBlueprint.teaser,
       ageMinMonths: safeBlueprint.ageMinMonths,
       ageMaxMonths: safeBlueprint.ageMaxMonths,
       durationMinutes: safeBlueprint.durationMinutes,
@@ -443,8 +448,8 @@ async function executeGeneration(args: {
       })),
       generatedBy: "ai_web_grounded",
       model: args.config.model
-    });
-  });
+    }));
+  }
 
   return WebInspirationResultSchema.parse({ status: "generated", items });
 }
@@ -470,9 +475,12 @@ export async function generateWebInspiration(args: {
   const now = args.now ?? Date.now();
   const caller = boundedCallerKey(args.callerKey);
   const key = fingerprint(request, config.model);
+  // Every request consumes the local availability budget, including a cache
+  // hit. These bounded in-memory limits are intentionally not cost controls
+  // across worker instances or cold starts.
+  if (!consumeRateLimits(caller, now)) return { status: "rate_limited" };
   const cached = cachedResult(key, now);
   if (cached) return cached;
-  if (!consumeRateLimits(caller, now)) return { status: "rate_limited" };
 
   const existing = inFlight.get(key);
   if (existing && existing.expiresAt > now) return existing.promise;

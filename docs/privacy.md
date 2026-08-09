@@ -52,21 +52,23 @@ Anfrage.
 Vor einer Web-Inspiration gelten alle Bedingungen:
 
 1. Der Erwachsene löst die Websuche ausdrücklich aus.
-2. Ein serverseitiger API key ist vorhanden.
+2. `ENABLE_WEB_INSPIRATION=true`, ein serverseitiger API key und ein geprüfter
+   owner-only Sites-Ingress sind vorhanden. Ohne diese explizite Aktivierung
+   bleibt der Endpunkt funktionslos.
 3. Das Request-Schema akzeptiert ausschließlich grobe finite Auswahlwerte und
    keine Namen, PLZ, exact location, Birthdate oder Freitexte.
 4. Der Server prüft alle Hard Gates gegen redaktionell freigegebene Blueprints,
    bevor OpenAI aufgerufen wird.
 5. Die Websuche ist auf ausgewählte deutschsprachige Familien-, Bildungs-,
    Natur- und Gesundheitsdomains begrenzt.
-6. Strukturierte Ausgabe, tatsächliche Tool-Quellen, Moderation, PII- und
-   Domain-Postvalidation sind verpflichtend.
+6. Strukturierte Ausgabe, tatsächlich verwendete, eintragsbezogene Tool-Quellen,
+   Moderation sowie PII- und Domain-Postvalidation sind verpflichtend.
 7. Der Request verwendet `store: false`; die App speichert kein Profil und
    keinen Verlauf.
 
-Das Model kann nur Blueprint-ID, Titel, Kurztext und Quellen beeinflussen.
-Sämtliche Protected Fields werden danach aus der redaktionellen Vorlage
-angehängt und bleiben unverändert.
+Das Model kann nur eine bestehende Blueprint-ID und direkt verwendete Quellen
+auswählen. Titel und Kurztext werden ausschließlich aus der redaktionellen
+Vorlage übernommen; sämtliche Protected Fields bleiben unverändert.
 
 Die separate AI adaptation ist standardmäßig deaktiviert, auf lokale
 Development-/Test-Previews beschränkt und nie Voraussetzung für Recommendation
@@ -84,9 +86,9 @@ Vor einem Request gelten alle Bedingungen:
 
 Clientseitige Personalisierung darf erst nach der serverseitigen Validierung erfolgen. Prompts, Model Responses und unbearbeitete Provider-Fehler dürfen nicht geloggt oder an den Browser weitergegeben werden.
 
-Der Web-Rate-/Concurrency-Guard ist bounded und process-local. Er ist kein
-verteilter globaler Kostenschutz und setzt sich bei Cold Starts zurück. Die
-Detailseiten-Adaptation bleibt in Production gesperrt.
+Der Web-Rate-/Concurrency-Guard zählt auch Cache-Hits, ist aber bounded und
+process-local. Er ist kein verteilter globaler Kostenschutz und setzt sich bei
+Cold Starts zurück. Die Detailseiten-Adaptation bleibt in Production gesperrt.
 
 ## Deaktivierte Integrationen
 

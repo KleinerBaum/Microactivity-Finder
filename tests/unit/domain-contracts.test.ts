@@ -6,7 +6,10 @@ import {
   ActivitySchema,
   AdaptedPlanSchema,
   APPROVED_ACTIVITIES,
-  RecommendationContextSchema
+  CURATED_AVAILABLE_MINUTES,
+  CURATED_SETTINGS,
+  RecommendationContextSchema,
+  resolveVariantActivity
 } from "@/src/domain";
 
 describe("canonical domain contracts", () => {
@@ -21,6 +24,37 @@ describe("canonical domain contracts", () => {
         (activity) => activity.provenance.editorialStatus === "approved"
       )
     ).toBe(true);
+  });
+
+  it("derives the visible finder choices from the approved catalogue", () => {
+    expect(CURATED_AVAILABLE_MINUTES).toEqual([45, 60, 90]);
+    expect(CURATED_SETTINGS).toEqual(["outdoor", "either"]);
+  });
+
+  it("requires runtime provenance for every approved curated activity", () => {
+    const activity = APPROVED_ACTIVITIES[0]!;
+    expect(() =>
+      ActivitySchema.parse({
+        ...activity,
+        provenance: { ...activity.provenance, sourceId: "different-source" }
+      })
+    ).toThrow(/sourceId/);
+    expect(() =>
+      ActivitySchema.parse({
+        ...activity,
+        provenance: { ...activity.provenance, reviewedAt: undefined }
+      })
+    ).toThrow(/reviewedAt/);
+  });
+
+  it("models variant constraints before a variant can be used", () => {
+    const activity = APPROVED_ACTIVITIES[0]!;
+    expect(activity.variants.quieter.contract).toEqual({ mode: "safety_invariant" });
+    expect(activity.variants.indoor.contract).toEqual({
+      mode: "context_revalidation",
+      setting: "indoor"
+    });
+    expect(resolveVariantActivity(activity, "indoor").setting).toBe("indoor");
   });
 
   it("keeps recommendation input coarse and free of identifying fields", () => {

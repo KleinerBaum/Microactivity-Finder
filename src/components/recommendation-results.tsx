@@ -9,30 +9,50 @@ import {
   REASON_CODE_LABELS,
   SETTING_LABELS,
   getActivityById,
-  recommendationContextSchema,
+  parseRecommendationContextFromSearchParams,
   recommendActivities,
+  sanitizeRecommendationSearchParams,
+  serializeRecommendationContext,
+  withRecentActivityIds,
   type Activity,
   type RecommendationContext,
   type RecommendationMatch,
+  type SuggestedAdjustment,
 } from "@/src/domain";
 import { ActivityMetadata } from "./activity-metadata";
 import { FavoriteButton } from "./favorite-button";
+import { useLocalActivities } from "./use-local-activities";
 import { WebInspirationPanel } from "./web-inspiration-panel";
 
 export function RecommendationResults() {
   const searchParams = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const parsedContext = useMemo(() => parseContext(searchParams), [searchParams]);
+  const { localState } = useLocalActivities();
+  const parsedContext = useMemo(
+    () => parseRecommendationContextFromSearchParams(searchParams),
+    [searchParams],
+  );
+  const context = useMemo(() => {
+    if (!parsedContext.success) return null;
+    return withRecentActivityIds(parsedContext.data, localState.recentActivityIds);
+  }, [localState.recentActivityIds, parsedContext]);
   const outcome = useMemo(
-    () => (parsedContext.success ? recommendActivities(parsedContext.data) : null),
-    [parsedContext],
+    () => (context ? recommendActivities(context) : null),
+    [context],
+  );
+  const safeContextQuery = useMemo(
+    () =>
+      context
+        ? serializeRecommendationContext(context)
+        : sanitizeRecommendationSearchParams(searchParams).toString(),
+    [context, searchParams],
   );
 
   useEffect(() => {
     headingRef.current?.focus();
   }, [outcome?.status]);
 
-  if (!parsedContext.success || !outcome) {
+  if (!parsedContext.success || !outcome || !context) {
     return (
       <section className="empty-state-card" aria-labelledby="invalid-context-title">
         <p className="eyebrow">Auswahl unvollständig</p>
@@ -48,7 +68,7 @@ export function RecommendationResults() {
   if (outcome.status === "NO_SAFE_MATCH") {
     const adjustment = outcome.suggestedAdjustment;
     const adjustmentHref = adjustment
-      ? buildAdjustmentHref(searchParams, adjustment.field, adjustment.value)
+      ? buildAdjustmentHref(context, adjustment)
       : null;
     return (
       <>
@@ -67,7 +87,10 @@ export function RecommendationResults() {
                 {adjustmentButtonLabel(adjustment.field, adjustment.value)}
               </Link>
             ) : null}
-            <Link className="button button--secondary" href={`/entdecken?${searchParams.toString()}`}>
+            <Link
+              className="button button--secondary"
+              href={`/entdecken${safeContextQuery ? `?${safeContextQuery}` : ""}`}
+            >
               Andere Angaben ändern
             </Link>
           </div>
@@ -75,7 +98,7 @@ export function RecommendationResults() {
             Keine sichere Übereinstimmung gefunden.
           </p>
         </section>
-        <WebInspirationPanel context={parsedContext.data} />
+        <WebInspirationPanel context={context} />
       </>
     );
   }
@@ -100,7 +123,9 @@ export function RecommendationResults() {
               : `${resolved.length} geprüfte Ideen gefunden`}
           </p>
         </div>
-        <Link href={`/entdecken?${searchParams.toString()}`}>Angaben ändern</Link>
+        <Link href={`/entdecken${safeContextQuery ? `?${safeContextQuery}` : ""}`}>
+          Angaben ändern
+        </Link>
       </header>
 
       <p className="sr-only" role="status" aria-live="polite">
@@ -114,11 +139,11 @@ export function RecommendationResults() {
             activity={activity}
             match={match}
             primary={index === 0}
-            contextQuery={searchParams.toString()}
+            contextQuery={safeContextQuery}
           />
         ))}
       </section>
-      <WebInspirationPanel context={parsedContext.data} />
+      <WebInspirationPanel context={context} />
     </>
   );
 }
@@ -166,33 +191,15 @@ function RecommendationCard({
   );
 }
 
-function parseContext(searchParams: URLSearchParams | ReadonlyURLSearchParamsLike) {
-  const budgetValue = searchParams.get("maxBudgetEur");
-  const rawContext = {
-    schemaVersion: "1.0.0",
-    ageBand: searchParams.get("ageBand"),
-    availableMinutes: Number(searchParams.get("availableMinutes")),
-    setting: searchParams.get("setting"),
-    childEnergy: searchParams.get("childEnergy"),
-    caregiverEnergy: searchParams.get("caregiverEnergy"),
-    ...(budgetValue === null ? {} : { maxBudgetEur: Number(budgetValue) }),
-    themes: searchParams.getAll("themes"),
-    constraints: searchParams.getAll("constraints"),
-    seed: searchParams.get("seed") || new Date().toLocaleDateString("sv-SE"),
-  } satisfies Record<string, unknown>;
-  return recommendationContextSchema.safeParse(rawContext);
-}
-
-type ReadonlyURLSearchParamsLike = Pick<URLSearchParams, "get" | "getAll" | "toString">;
-
 function buildAdjustmentHref(
-  current: ReadonlyURLSearchParamsLike,
-  field: string,
-  value: string | number,
+  context: RecommendationContext,
+  adjustment: SuggestedAdjustment,
 ): string {
-  const next = new URLSearchParams(current.toString());
-  next.set(field, String(value));
-  return `/ideen?${next.toString()}`;
+  const next =
+    adjustment.field === "availableMinutes"
+      ? { ...context, availableMinutes: adjustment.value }
+      : { ...context, setting: adjustment.value };
+  return `/ideen?${serializeRecommendationContext(next)}`;
 }
 
 function adjustmentButtonLabel(

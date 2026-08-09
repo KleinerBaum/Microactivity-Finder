@@ -137,4 +137,32 @@ describe("deterministic recommender", () => {
       }
     }
   });
+
+  it("applies device-local recent IDs as a ranking penalty without changing gates", () => {
+    const first = structuredClone(APPROVED_ACTIVITIES[0]!) as Activity;
+    const second = structuredClone(APPROVED_ACTIVITIES[1]!) as Activity;
+    first.id = "recent-fixture-one";
+    first.provenance.sourceId = first.id;
+    second.id = "recent-fixture-two";
+    second.provenance.sourceId = second.id;
+    const catalogue = [first, second];
+    const withoutRecent = recommendActivities(baseContext, catalogue);
+    const withRecent = recommendActivities(
+      { ...baseContext, recentActivityIds: [first.id] },
+      catalogue
+    );
+
+    expect(withoutRecent.status).toBe("matches");
+    expect(withRecent.status).toBe("matches");
+    if (withoutRecent.status !== "matches" || withRecent.status !== "matches") return;
+    const before = [withoutRecent.primary, ...withoutRecent.alternatives].find(
+      (match) => match.activityId === first.id
+    )!;
+    const after = [withRecent.primary, ...withRecent.alternatives].find(
+      (match) => match.activityId === first.id
+    )!;
+    expect(after.score).toBe(before.score - 23);
+    expect(after.reasonCodes).not.toContain("not_recent");
+    expect(evaluateHardGates(first, { ...baseContext, recentActivityIds: [first.id] })).toEqual([]);
+  });
 });
