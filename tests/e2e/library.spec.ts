@@ -22,13 +22,25 @@ test("library search, progressive filters and empty reset work", async ({ page }
   expect(resultText).toMatch(/\d+ Idee/);
 });
 
-test("favorites are local and can be deleted from the footer", async ({ page }) => {
+test("favorite removal survives reload and local data can be deleted from the footer", async ({ page }) => {
   await page.goto("/bibliothek");
   await waitForApp(page);
-  await page.getByRole("button", { name: /lokal merken/ }).first().click();
-  await expect(page.getByRole("button", { name: /nicht mehr lokal merken/ }).first()).toBeVisible();
+  const firstFavoriteButton = page.locator('button[aria-pressed]').first();
+
+  await expect(firstFavoriteButton).toHaveAccessibleName(/^(?!.*nicht mehr).*lokal merken$/);
+  await firstFavoriteButton.click();
+  await expect(firstFavoriteButton).toHaveAccessibleName(/nicht mehr lokal merken$/);
+  await firstFavoriteButton.click();
+  await expect(firstFavoriteButton).toHaveAccessibleName(/^(?!.*nicht mehr).*lokal merken$/);
+
+  await page.reload();
+  await waitForApp(page);
+  await expect(firstFavoriteButton).toHaveAccessibleName(/^(?!.*nicht mehr).*lokal merken$/);
+
+  await firstFavoriteButton.click();
+  await expect(firstFavoriteButton).toHaveAccessibleName(/nicht mehr lokal merken$/);
 
   await page.getByRole("button", { name: "Lokale Daten löschen" }).click();
   await page.getByRole("button", { name: "Jetzt löschen" }).click();
-  await expect(page.getByRole("button", { name: /lokal merken/ }).first()).toBeVisible();
+  await expect(firstFavoriteButton).toHaveAccessibleName(/^(?!.*nicht mehr).*lokal merken$/);
 });

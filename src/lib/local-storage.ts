@@ -42,47 +42,21 @@ function sanitizeLocalState(value: unknown): LocalActivityState {
   };
 }
 
-function mergeActivityIds(
-  preferred: readonly string[],
-  fallback: readonly string[],
-): string[] {
-  return sanitizeActivityIds([...preferred, ...fallback]);
-}
+function parseLocalState(value: string | null): LocalActivityState {
+  if (value === null) return { ...EMPTY_STATE };
 
-/**
- * Concurrent tabs cannot perform a storage transaction. Merge independently
- * created local lists on every write and storage event so additions converge
- * instead of silently replacing one another.
- */
-export function mergeLocalActivityStates(
-  preferred: LocalActivityState,
-  fallback: LocalActivityState,
-): LocalActivityState {
-  return {
-    favoriteActivityIds: mergeActivityIds(
-      preferred.favoriteActivityIds,
-      fallback.favoriteActivityIds,
-    ),
-    recentActivityIds: mergeActivityIds(
-      preferred.recentActivityIds,
-      fallback.recentActivityIds,
-    ),
-  };
-}
-
-function localStatesEqual(left: LocalActivityState, right: LocalActivityState): boolean {
-  return (
-    left.favoriteActivityIds.join("\u0000") === right.favoriteActivityIds.join("\u0000") &&
-    left.recentActivityIds.join("\u0000") === right.recentActivityIds.join("\u0000")
-  );
+  try {
+    return sanitizeLocalState(JSON.parse(value));
+  } catch {
+    return { ...EMPTY_STATE };
+  }
 }
 
 export function loadLocalActivityState(): LocalActivityState {
   if (!hasLocalStorage()) return { ...EMPTY_STATE };
 
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored ? sanitizeLocalState(JSON.parse(stored)) : { ...EMPTY_STATE };
+    return parseLocalState(window.localStorage.getItem(STORAGE_KEY));
   } catch {
     return { ...EMPTY_STATE };
   }
@@ -93,10 +67,9 @@ export function saveLocalActivityState(state: LocalActivityState): LocalActivity
   if (!hasLocalStorage()) return safeState;
 
   try {
-    const mergedState = mergeLocalActivityStates(safeState, loadLocalActivityState());
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedState));
-    window.dispatchEvent(new CustomEvent(LOCAL_STATE_EVENT, { detail: mergedState }));
-    return mergedState;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
+    window.dispatchEvent(new CustomEvent(LOCAL_STATE_EVENT, { detail: safeState }));
+    return safeState;
   } catch {
     // A blocked or full localStorage must not interrupt the curated core flow.
   }
@@ -151,19 +124,8 @@ export function subscribeToLocalActivityState(
   };
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY) return;
-    if (event.newValue === null) {
-      knownState = { ...EMPTY_STATE };
-      listener(knownState);
-      return;
-    }
-
-    const remoteState = loadLocalActivityState();
-    const mergedState = mergeLocalActivityStates(remoteState, knownState);
-    knownState = mergedState;
-    if (!localStatesEqual(mergedState, remoteState)) {
-      saveLocalActivityState(mergedState);
-    }
-    listener(mergedState);
+    knownState = parseLocalState(event.newValue);
+    listener(knownState);
   };
 
   window.addEventListener(LOCAL_STATE_EVENT, onCustomEvent);

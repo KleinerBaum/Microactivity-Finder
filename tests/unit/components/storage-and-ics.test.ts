@@ -8,7 +8,6 @@ import {
   LOCAL_ACTIVITY_STORAGE_KEY,
   clearLocalActivityState,
   loadLocalActivityState,
-  mergeLocalActivityStates,
   rememberRecentActivity,
   saveLocalActivityState,
   subscribeToLocalActivityState,
@@ -33,58 +32,229 @@ describe("local activity storage", () => {
     expect(loadLocalActivityState()).toEqual({ favoriteActivityIds: [], recentActivityIds: [] });
   });
 
-  it("drops unrecognized values from corrupted browser storage", () => {
+  it("keeps a removed favorite removed after reload and preserves recent activity IDs", () => {
+    saveLocalActivityState({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo", "wetter-detektiv"],
+    });
+
+    expect(toggleFavoriteActivity("wolkenkino")).toEqual({
+      favoriteActivityIds: ["wolkenkino"],
+      recentActivityIds: ["geraeusche-bingo", "wetter-detektiv"],
+    });
+    expect(toggleFavoriteActivity("wolkenkino")).toEqual({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo", "wetter-detektiv"],
+    });
+    expect(loadLocalActivityState()).toEqual({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo", "wetter-detektiv"],
+    });
+  });
+
+  it("loads, mutates and saves existing V1 JSON without changing its key or shape", () => {
     window.localStorage.setItem(
       LOCAL_ACTIVITY_STORAGE_KEY,
       JSON.stringify({
-        favoriteActivityIds: ["safe-id", "<script>alert(1)</script>", 23],
-        recentActivityIds: "not-an-array",
+        favoriteActivityIds: ["wolkenkino"],
+        recentActivityIds: ["geraeusche-bingo"],
+      }),
+    );
+
+    expect(loadLocalActivityState()).toEqual({
+      favoriteActivityIds: ["wolkenkino"],
+      recentActivityIds: ["geraeusche-bingo"],
+    });
+    saveLocalActivityState({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo"],
+    });
+
+    expect(window.localStorage.length).toBe(1);
+    expect(window.localStorage.key(0)).toBe(LOCAL_ACTIVITY_STORAGE_KEY);
+    expect(JSON.parse(window.localStorage.getItem(LOCAL_ACTIVITY_STORAGE_KEY)!)).toEqual({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo"],
+    });
+    expect(loadLocalActivityState()).toEqual({
+      favoriteActivityIds: [],
+      recentActivityIds: ["geraeusche-bingo"],
+    });
+  });
+
+  it("direct save overwrites deletable state and publishes the sanitized replacement", () => {
+    window.localStorage.setItem(
+      LOCAL_ACTIVITY_STORAGE_KEY,
+      JSON.stringify({
+        favoriteActivityIds: ["wolkenkino"],
+        recentActivityIds: ["geraeusche-bingo"],
+      }),
+    );
+    const received: unknown[] = [];
+    const onChange = (event: Event) => received.push((event as CustomEvent).detail);
+    window.addEventListener("miris-local-state-change", onChange);
+
+    try {
+      expect(
+        saveLocalActivityState({
+          favoriteActivityIds: ["wetter-detektiv", "wetter-detektiv", ""],
+          recentActivityIds: ["aschenputtel-sortieren"],
+        }),
+      ).toEqual({
+        favoriteActivityIds: ["wetter-detektiv"],
+        recentActivityIds: ["aschenputtel-sortieren"],
+      });
+      expect(loadLocalActivityState()).toEqual({
+        favoriteActivityIds: ["wetter-detektiv"],
+        recentActivityIds: ["aschenputtel-sortieren"],
+      });
+      expect(received).toEqual([
+        {
+          favoriteActivityIds: ["wetter-detektiv"],
+          recentActivityIds: ["aschenputtel-sortieren"],
+        },
+      ]);
+    } finally {
+      window.removeEventListener("miris-local-state-change", onChange);
+    }
+  });
+
+  it("uses a storage event deletion as the authoritative state without feedback writes", () => {
+    const persistedState = {
+      favoriteActivityIds: ["wolkenkino", "wetter-detektiv"],
+      recentActivityIds: ["geraeusche-bingo"],
+    };
+    window.localStorage.setItem(
+      LOCAL_ACTIVITY_STORAGE_KEY,
+      JSON.stringify(persistedState),
+    );
+    const received: unknown[] = [];
+    const unsubscribe = subscribeToLocalActivityState((state) => received.push(state));
+    const setItem = vi.spyOn(Storage.prototype, "setItem");
+    const replacementState = {
+      favoriteActivityIds: ["wetter-detektiv"],
+      recentActivityIds: ["geraeusche-bingo"],
+    };
+
+    try {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: LOCAL_ACTIVITY_STORAGE_KEY,
+          newValue: JSON.stringify(replacementState),
+        }),
+      );
+
+      expect(received).toEqual([replacementState]);
+      expect(setItem).not.toHaveBeenCalled();
+      expect(loadLocalActivityState()).toEqual(persistedState);
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  it("maps a removed storage key to the canonical empty state", () => {
+    window.localStorage.setItem(
+      LOCAL_ACTIVITY_STORAGE_KEY,
+      JSON.stringify({
+        favoriteActivityIds: ["wolkenkino"],
+        recentActivityIds: ["geraeusche-bingo"],
+      }),
+    );
+    const received: unknown[] = [];
+    const unsubscribe = subscribeToLocalActivityState((state) => received.push(state));
+
+    try {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: LOCAL_ACTIVITY_STORAGE_KEY,
+          newValue: null,
+        }),
+      );
+
+      expect(received).toEqual([{ favoriteActivityIds: [], recentActivityIds: [] }]);
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  it("falls back safely when a storage event contains corrupt JSON", () => {
+    window.localStorage.setItem(
+      LOCAL_ACTIVITY_STORAGE_KEY,
+      JSON.stringify({
+        favoriteActivityIds: ["wolkenkino"],
+        recentActivityIds: ["geraeusche-bingo"],
+      }),
+    );
+    const received: unknown[] = [];
+    const unsubscribe = subscribeToLocalActivityState((state) => received.push(state));
+
+    try {
+      expect(() =>
+        window.dispatchEvent(
+          new StorageEvent("storage", {
+            key: LOCAL_ACTIVITY_STORAGE_KEY,
+            newValue: "{not-json",
+          }),
+        ),
+      ).not.toThrow();
+      expect(received).toEqual([{ favoriteActivityIds: [], recentActivityIds: [] }]);
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  it("keeps sanitization bounds, uniqueness and accepted ordering stable", () => {
+    const favoriteIds = Array.from({ length: 105 }, (_, index) => `favorite-${index}`);
+    const recentIds = Array.from({ length: 105 }, (_, index) => `recent-${index}`);
+    window.localStorage.setItem(
+      LOCAL_ACTIVITY_STORAGE_KEY,
+      JSON.stringify({
+        favoriteActivityIds: [
+          favoriteIds[0],
+          "",
+          23,
+          favoriteIds[1],
+          favoriteIds[0],
+          ...favoriteIds.slice(2),
+        ],
+        recentActivityIds: [
+          recentIds[0],
+          " ",
+          null,
+          recentIds[1],
+          recentIds[0],
+          ...recentIds.slice(2),
+        ],
         childName: "must-not-survive",
       }),
     );
 
     expect(loadLocalActivityState()).toEqual({
-      favoriteActivityIds: ["safe-id"],
-      recentActivityIds: [],
+      favoriteActivityIds: favoriteIds.slice(0, 100),
+      recentActivityIds: recentIds.slice(0, 100),
     });
   });
 
-  it("merges independently changed tab state instead of replacing additions", () => {
-    expect(
-      mergeLocalActivityStates(
-        { favoriteActivityIds: ["wolkenkino"], recentActivityIds: ["wolkenkino"] },
-        {
-          favoriteActivityIds: ["wetter-detektiv"],
-          recentActivityIds: ["wetter-detektiv"],
-        },
-      ),
-    ).toEqual({
-      favoriteActivityIds: ["wolkenkino", "wetter-detektiv"],
-      recentActivityIds: ["wolkenkino", "wetter-detektiv"],
+  it("returns sanitized state without throwing when localStorage is full or blocked", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("storage blocked");
     });
 
-    const received: string[][] = [];
-    const unsubscribe = subscribeToLocalActivityState((state) => {
-      received.push(state.favoriteActivityIds);
-    });
-    saveLocalActivityState({ favoriteActivityIds: ["wolkenkino"], recentActivityIds: [] });
-    window.localStorage.setItem(
-      LOCAL_ACTIVITY_STORAGE_KEY,
-      JSON.stringify({ favoriteActivityIds: ["wetter-detektiv"], recentActivityIds: [] }),
-    );
-    window.dispatchEvent(
-      new StorageEvent("storage", {
-        key: LOCAL_ACTIVITY_STORAGE_KEY,
-        newValue: window.localStorage.getItem(LOCAL_ACTIVITY_STORAGE_KEY),
+    expect(() =>
+      saveLocalActivityState({
+        favoriteActivityIds: ["wolkenkino", "wolkenkino", ""],
+        recentActivityIds: ["geraeusche-bingo"],
       }),
-    );
-
-    expect(loadLocalActivityState().favoriteActivityIds).toEqual([
-      "wetter-detektiv",
-      "wolkenkino",
-    ]);
-    expect(received.at(-1)).toEqual(["wetter-detektiv", "wolkenkino"]);
-    unsubscribe();
+    ).not.toThrow();
+    expect(
+      saveLocalActivityState({
+        favoriteActivityIds: ["wolkenkino", "wolkenkino", ""],
+        recentActivityIds: ["geraeusche-bingo"],
+      }),
+    ).toEqual({
+      favoriteActivityIds: ["wolkenkino"],
+      recentActivityIds: ["geraeusche-bingo"],
+    });
   });
 
   it("reports a failed local deletion instead of claiming success", () => {
