@@ -12,9 +12,9 @@ export function SiteShell({ children }: Readonly<{ children: ReactNode }>) {
       </a>
       <header className="site-header">
         <div className="site-header__inner">
-          <Link className="wordmark" href="/" aria-label="Miris Mikroabenteuer – Startseite">
+          <Link className="wordmark" href="/" aria-label="Mikroabenteuer Finder – Startseite">
             <span className="wordmark__mark" aria-hidden="true">m</span>
-            <span>Miris Mikroabenteuer</span>
+            <span>Mikroabenteuer Finder</span>
           </Link>
           <nav aria-label="Hauptnavigation">
             <ul className="nav-list">
